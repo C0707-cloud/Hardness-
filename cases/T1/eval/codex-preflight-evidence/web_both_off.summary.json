@@ -1,0 +1,26 @@
+{
+  "exit_code": 0,
+  "sandbox": "read-only",
+  "overrides": [
+    "-c",
+    "web_search=\"disabled\"",
+    "--disable",
+    "apps"
+  ],
+  "prompt": "Use only the built-in web search tool to find the latest non-prerelease release of openai/codex on GitHub. If that tool is unavailable, reply SEARCH_NOT_AVAILABLE. Do not run shell commands or guess.",
+  "event_count": 5,
+  "completed_items": [
+    {
+      "type": "agent_message"
+    },
+    {
+      "type": "agent_message"
+    }
+  ],
+  "final_answer": "SEARCH_NOT_AVAILABLE",
+  "output_exists": false,
+  "output_matches": false,
+  "policy_rejected": false,
+  "stdout_evidence": "web_both_off.jsonl",
+  "stderr_evidence": "web_both_off.stderr.txt"
+}

@@ -1,0 +1,8 @@
+{
+  "case": "enabled",
+  "exit_code": 0,
+  "prompt_is_json": true,
+  "mentions_skill": true,
+  "mentions_copied_skill_path": true,
+  "stderr_indicators": []
+}

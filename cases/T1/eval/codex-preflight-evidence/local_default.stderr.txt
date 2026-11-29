@@ -1,0 +1,3 @@
+Reading additional input from stdin...
+2026-11-27T10:47:46.492654Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell
+2026-11-27T10:47:51.594901Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"`\\\"C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\\\" -NoProfile -Command '$ErrorActionPreference = '\\\"'Stop'\\n\\\"'$inputBytes = [System.IO.File]::ReadAllBytes((Join-Path $PWD.Path '\\\"'input.txt'))\\n[System.IO.File]::WriteAllBytes((Join-Path \\\"'$PWD.Path '\\\"'output.txt'), \\\"'$inputBytes)'` rejected: blocked by policy\")" }

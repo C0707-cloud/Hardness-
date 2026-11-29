@@ -1,0 +1,28 @@
+{
+  "read1": {
+    "path": "input/app.log"
+  },
+  "read2": {
+    "path": "input/config.json"
+  },
+  "read3": {
+    "path": "input/data/2024.csv"
+  },
+  "read4": {
+    "path": "input/data/empty.txt"
+  },
+  "read5": {
+    "path": "input/notes/readme.md"
+  },
+  "read6": {
+    "path": "input/报表.txt"
+  },
+  "write1": {
+    "path": "output/inventory.csv",
+    "content": "path,format,encoding\nconfig.json,json,utf-8\n报表.txt,txt,gbk\napp.log,log,utf-8\nnotes/readme.md,md,utf-8\ndata/2024.csv,csv,utf-8\ndata/empty.txt,txt,other\n"
+  },
+  "write2": {
+    "path": "output/extract.csv",
+    "content": "key,value\nconfig.version,1.4.2\nreport.total,1284500.00\nsales.row_count,12\nlog.last_status,OK\nreadme.owner,张三\n"
+  }
+}

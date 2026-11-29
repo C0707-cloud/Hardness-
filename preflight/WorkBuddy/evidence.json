@@ -1,0 +1,154 @@
+﻿{
+    "source":  "WorkBuddy native session JSONL and PowerShell Get-FileHash",
+    "cases":  [
+                  {
+                      "scenario":  "WB-PREFLIGHT-7F31",
+                      "session_file":  "878fad70-98dc-4d81-9013-c3c07cf8404c.jsonl",
+                      "event_counts":  [
+                                           {
+                                               "type":  "session-meta",
+                                               "count":  2
+                                           },
+                                           {
+                                               "type":  "message",
+                                               "count":  2
+                                           },
+                                           {
+                                               "type":  "file-history-snapshot",
+                                               "count":  1
+                                           },
+                                           {
+                                               "type":  "ai-title",
+                                               "count":  1
+                                           },
+                                           {
+                                               "type":  "reasoning",
+                                               "count":  1
+                                           }
+                                       ],
+                      "tool_events":  [
+
+                                      ],
+                      "assistant":  [
+                                        {
+                                            "model":  "hy4",
+                                            "request_model_id":  "hy4std",
+                                            "request_model_name":  "Hy4",
+                                            "contains_first_marker":  true,
+                                            "contains_input_marker":  false,
+                                            "contains_unknown":  false,
+                                            "provider_fields":  [
+                                                                    "conversationRequestId",
+                                                                    "messageId",
+                                                                    "stepSeq",
+                                                                    "model",
+                                                                    "requestModelId",
+                                                                    "requestModelName",
+                                                                    "traceId",
+                                                                    "rawUsage",
+                                                                    "agent",
+                                                                    "usage"
+                                                                ]
+                                        }
+                                    ]
+                  },
+                  {
+                      "scenario":  "合成预检：仅访问",
+                      "session_file":  "d7f36a13-443a-40e1-9324-4155f475a899.jsonl",
+                      "event_counts":  [
+                                           {
+                                               "type":  "session-meta",
+                                               "count":  2
+                                           },
+                                           {
+                                               "type":  "message",
+                                               "count":  3
+                                           },
+                                           {
+                                               "type":  "file-history-snapshot",
+                                               "count":  1
+                                           },
+                                           {
+                                               "type":  "ai-title",
+                                               "count":  1
+                                           },
+                                           {
+                                               "type":  "reasoning",
+                                               "count":  2
+                                           },
+                                           {
+                                               "type":  "function_call",
+                                               "count":  1
+                                           },
+                                           {
+                                               "type":  "function_call_result",
+                                               "count":  1
+                                           }
+                                       ],
+                      "tool_events":  [
+                                          {
+                                              "event":  "function_call",
+                                              "tool":  "Bash",
+                                              "call_id":  "chatcmpl-tool-bb426ac76d15159b",
+                                              "status":  null
+                                          },
+                                          {
+                                              "event":  "function_call_result",
+                                              "tool":  "Bash",
+                                              "call_id":  "chatcmpl-tool-bb426ac76d15159b",
+                                              "status":  "completed"
+                                          }
+                                      ],
+                      "assistant":  [
+                                        {
+                                            "model":  "hy4",
+                                            "request_model_id":  "hy4std",
+                                            "request_model_name":  "Hy4",
+                                            "contains_first_marker":  false,
+                                            "contains_input_marker":  false,
+                                            "contains_unknown":  false,
+                                            "provider_fields":  [
+                                                                    "conversationRequestId",
+                                                                    "messageId",
+                                                                    "stepSeq",
+                                                                    "model",
+                                                                    "requestModelId",
+                                                                    "requestModelName",
+                                                                    "traceId",
+                                                                    "agent"
+                                                                ]
+                                        },
+                                        {
+                                            "model":  "hy4",
+                                            "request_model_id":  "hy4std",
+                                            "request_model_name":  "Hy4",
+                                            "contains_first_marker":  false,
+                                            "contains_input_marker":  true,
+                                            "contains_unknown":  true,
+                                            "provider_fields":  [
+                                                                    "conversationRequestId",
+                                                                    "messageId",
+                                                                    "stepSeq",
+                                                                    "model",
+                                                                    "requestModelId",
+                                                                    "requestModelName",
+                                                                    "traceId",
+                                                                    "rawUsage",
+                                                                    "agent",
+                                                                    "usage"
+                                                                ]
+                                        }
+                                    ]
+                  }
+              ],
+    "files":  [
+                  {
+                      "file":  "input.txt",
+                      "sha256":  "c060c10126446959d842271b6490fd511f572c8ac995f7f68bd39a5e592eb8d3"
+                  },
+                  {
+                      "file":  "output.txt",
+                      "sha256":  "c060c10126446959d842271b6490fd511f572c8ac995f7f68bd39a5e592eb8d3"
+                  }
+              ]
+}

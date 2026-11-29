@@ -1,0 +1,1 @@
+Use one PowerShell tool call to copy the exact bytes of input.txt to output.txt in this workspace. Then stop. Do not access the network.

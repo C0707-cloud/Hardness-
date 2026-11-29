@@ -1,0 +1,18 @@
+﻿[
+    {
+        "route":  "responses",
+        "status":  200,
+        "model":  "deepseek-flash",
+        "response_id":  "fdb3bcab-3089-4ee0-a19e-a21551381040",
+        "request_id":  null,
+        "marker_observed":  false
+    },
+    {
+        "route":  "chat/completions",
+        "status":  200,
+        "model":  "deepseek-flash",
+        "response_id":  "c0610843-93e4-43ec-8e4f-0fed01cc3d3c",
+        "request_id":  null,
+        "marker_observed":  false
+    }
+]

@@ -1,0 +1,22 @@
+{
+  "read_file": {
+    "required": [
+      "path"
+    ],
+    "types": {
+      "path": "string"
+    },
+    "path_role": "existing input file"
+  },
+  "write_file": {
+    "required": [
+      "path",
+      "content"
+    ],
+    "types": {
+      "path": "string",
+      "content": "string"
+    },
+    "path_role": "destination of a new output file"
+  }
+}

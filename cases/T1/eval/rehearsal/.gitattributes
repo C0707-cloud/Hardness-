@@ -1,0 +1,3 @@
+# Preserve the exact output bytes used by the archived hashes and verdict.
+output/*.csv -text
+mock-final-report.txt -text

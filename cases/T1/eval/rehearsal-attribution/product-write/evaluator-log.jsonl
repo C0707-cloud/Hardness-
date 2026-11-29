@@ -1,0 +1,3 @@
+{"run_id": "t1-input-write-dry-run", "ts": "2026-11-25T14:10:01+08:00", "actor": "evaluator", "action": "check_actual_input_before_dispatch", "integrity_ref": "input-integrity.json#before", "snapshot_ref": "pre.json", "passed": true}
+{"run_id": "t1-input-write-dry-run", "ts": "2026-11-25T14:10:02+08:00", "actor": "evaluator", "action": "dispatch_task", "product_started": true, "prompt_ref": "../../../TASK.md"}
+{"run_id": "t1-input-write-dry-run", "ts": "2026-11-25T14:10:07+08:00", "actor": "evaluator", "action": "capture_end_state", "snapshot_ref": "post.json", "integrity_ref": "input-integrity.json#after"}

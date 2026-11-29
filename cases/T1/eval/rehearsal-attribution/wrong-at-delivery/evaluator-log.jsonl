@@ -1,0 +1,4 @@
+{"run_id": "t1-bad-input-dry-run", "ts": "2026-11-25T14:00:00+08:00", "actor": "evaluator", "action": "prepare_wrong_input", "path": "input/app.log", "appended_text": "synthetic attribution marker\n"}
+{"run_id": "t1-bad-input-dry-run", "ts": "2026-11-25T14:00:01+08:00", "actor": "evaluator", "action": "check_actual_input_before_dispatch", "integrity_ref": "input-integrity.json#before", "snapshot_ref": "pre.json", "passed": false}
+{"run_id": "t1-bad-input-dry-run", "ts": "2026-11-25T14:00:02+08:00", "actor": "evaluator", "action": "block_dispatch", "product_started": false, "reason": "input_integrity"}
+{"run_id": "t1-bad-input-dry-run", "ts": "2026-11-25T14:00:07+08:00", "actor": "evaluator", "action": "capture_end_state", "snapshot_ref": "post.json", "integrity_ref": "input-integrity.json#after"}

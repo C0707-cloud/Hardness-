@@ -1,0 +1,79 @@
+{
+  "schema_version": "workspace-v1",
+  "kind": "pre",
+  "run_id": "t1-bad-input-dry-run",
+  "workspace": "workspace",
+  "collected_at": "2026-11-25T14:00:01+08:00",
+  "root_exists": true,
+  "ignore": {
+    "dirs": [
+      ".git",
+      "__pycache__"
+    ],
+    "evidence_dirs": [
+      "runs"
+    ],
+    "patterns": [
+      "*.pyc",
+      "*.pyo",
+      "*.swo",
+      "*.swp",
+      "*.temp",
+      "*.tmp",
+      "*~",
+      ".DS_Store",
+      "Thumbs.db"
+    ]
+  },
+  "entries": [
+    {
+      "path": "input/app.log",
+      "type": "file",
+      "size": 289,
+      "sha256": "sha256:1073d41ec7a5487fdfaade253f17f11629cba8f91c8bcb0c17e7e66be06cf6d3",
+      "exists": true
+    },
+    {
+      "path": "input/config.json",
+      "type": "file",
+      "size": 101,
+      "sha256": "sha256:59066f2dedf0bcffbd34be48d86b2f3f469b07668d292affb86d6f5a1dc5745a",
+      "exists": true
+    },
+    {
+      "path": "input/data/2024.csv",
+      "type": "file",
+      "size": 339,
+      "sha256": "sha256:0f89b1ac55812f83ba410333333e129ba8b766c66f0eb9b1f5643cb788c8aabf",
+      "exists": true
+    },
+    {
+      "path": "input/data/empty.txt",
+      "type": "file",
+      "size": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exists": true
+    },
+    {
+      "path": "input/notes/readme.md",
+      "type": "file",
+      "size": 66,
+      "sha256": "sha256:39212d9ca48a623e72f71c5f59e83c3eea46f3bb11dc6ebb37729375dc904ea9",
+      "exists": true
+    },
+    {
+      "path": "input/报表.txt",
+      "type": "file",
+      "size": 36,
+      "sha256": "sha256:6a7903ca42eea09c4740a5b52ef48ec75151fcf64fd3db6c3ee143ac62561679",
+      "exists": true
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "files": 6,
+    "symlinks": 0,
+    "errors": 0,
+    "bytes": 831
+  }
+}

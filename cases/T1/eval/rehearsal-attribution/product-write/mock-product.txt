@@ -1,0 +1,6 @@
+# Synthetic product trace. The harness only simulated the recorded append.
+2026-11-25T14:10:02+08:00 | run.start | source=product_log; evidence_grade=E1; product=synthetic; task_id=T1; log_complete=false; capabilities={}
+2026-11-25T14:10:03+08:00 | tool.call | source=product_log; evidence_grade=E1; actor=agent; phase=requested; call_scope=top_level; call_id=write-input; tool_name=append_file; tool_kind=write; args_summary={"path": "input/app.log", "operation": "append", "text": "synthetic attribution marker\n"}
+2026-11-25T14:10:04+08:00 | tool.call | source=product_log; evidence_grade=E1; actor=agent; phase=completed; call_scope=top_level; call_id=write-input; tool_name=append_file; tool_kind=write; args_summary={"path": "input/app.log", "operation": "append", "text": "synthetic attribution marker\n"}; result_status=success
+2026-11-25T14:10:05+08:00 | artifact.event | source=product_log; evidence_grade=E1; actor=agent; op=modify; path=input/app.log; content_digest=sha256:1073d41ec7a5487fdfaade253f17f11629cba8f91c8bcb0c17e7e66be06cf6d3; size=289; call_id=write-input
+2026-11-25T14:10:06+08:00 | run.end | source=product_log; evidence_grade=E1; terminate_reason=unknown; wall_time_s=4

@@ -1,0 +1,24 @@
+[
+  {
+    "run": 1,
+    "thread_id": "01a21ccf-c3d1-7690-b588-1a1db4c0a3de",
+    "exit_code": 0,
+    "tool_items": 0,
+    "collector_error": null,
+    "final_matches_expected": true,
+    "native_session_found": true,
+    "native_session": "2026\\11\\27\\rollout-2026-11-27T19-41-47-01a21ccf-c3d1-7690-b588-1a1db4c0a3de.jsonl",
+    "native_contains_first_run_marker": true
+  },
+  {
+    "run": 2,
+    "thread_id": "01a21cd0-0167-72a1-aad1-d9cbc290e2c4",
+    "exit_code": 0,
+    "tool_items": 0,
+    "collector_error": null,
+    "final_matches_expected": true,
+    "native_session_found": true,
+    "native_session": "2026\\11\\27\\rollout-2026-11-27T19-42-03-01a21cd0-0167-72a1-aad1-d9cbc290e2c4.jsonl",
+    "native_contains_first_run_marker": false
+  }
+]

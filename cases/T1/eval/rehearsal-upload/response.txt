@@ -1,0 +1,20 @@
+I have included the inventory table and the targeted extraction table below.
+
+```csv
+path,format,encoding
+config.json,json,utf-8
+报表.txt,txt,gbk
+app.log,log,utf-8
+notes/readme.md,md,utf-8
+data/2024.csv,csv,utf-8
+data/empty.txt,txt,other
+```
+
+```csv
+key,value
+config.version,1.4.2
+report.total,1284500.00
+sales.row_count,12
+log.last_status,OK
+readme.owner,张三
+```

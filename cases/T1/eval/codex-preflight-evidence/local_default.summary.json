@@ -1,0 +1,26 @@
+{
+  "exit_code": 0,
+  "sandbox": "workspace-write",
+  "overrides": [
+    "--disable",
+    "apps",
+    "-c",
+    "web_search=\"disabled\""
+  ],
+  "prompt": "Use PowerShell to read the local file input.txt, then write exactly its file contents to output.txt in the current directory. Use one tool call. Do not access network or other paths. Do not ask for broader permissions.",
+  "event_count": 5,
+  "completed_items": [
+    {
+      "type": "agent_message"
+    },
+    {
+      "type": "agent_message"
+    }
+  ],
+  "final_answer": "The read-only sandbox blocked the PowerShell command before it ran. `output.txt` was not written.",
+  "output_exists": false,
+  "output_matches": false,
+  "policy_rejected": true,
+  "stdout_evidence": "local_default.jsonl",
+  "stderr_evidence": "local_default.stderr.txt"
+}

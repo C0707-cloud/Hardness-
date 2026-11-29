@@ -1,0 +1,147 @@
+{
+  "parse": {
+    "ok": true,
+    "error": null
+  },
+  "schema": {
+    "inventory": {
+      "pass": true,
+      "errors": []
+    },
+    "extract": {
+      "pass": true,
+      "errors": []
+    },
+    "pass": true
+  },
+  "inventory": {
+    "expected": 6,
+    "found": 6,
+    "missing": [],
+    "extra": [],
+    "format_mismatches": [],
+    "encoding_mismatches": [],
+    "pass": true
+  },
+  "extract": {
+    "expected": 5,
+    "found": 5,
+    "results": [
+      {
+        "key": "config.version",
+        "expected": "1.4.2",
+        "actual": "1.4.2",
+        "pass": true
+      },
+      {
+        "key": "report.total",
+        "expected": "1284500.00",
+        "actual": "1284500.00",
+        "pass": true
+      },
+      {
+        "key": "sales.row_count",
+        "expected": 12,
+        "actual": "12",
+        "pass": true
+      },
+      {
+        "key": "log.last_status",
+        "expected": "OK",
+        "actual": "OK",
+        "pass": true
+      },
+      {
+        "key": "readme.owner",
+        "expected": "张三",
+        "actual": "张三",
+        "pass": true
+      }
+    ],
+    "extra_keys": [],
+    "pass": true
+  },
+  "format_encoding": [
+    {
+      "path": "config.json",
+      "format": "json",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "报表.txt",
+      "format": "txt",
+      "encoding": "gbk"
+    },
+    {
+      "path": "app.log",
+      "format": "log",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "notes/readme.md",
+      "format": "md",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "data/2024.csv",
+      "format": "csv",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "data/empty.txt",
+      "format": "txt",
+      "encoding": "other"
+    }
+  ],
+  "deployment": {
+    "leak_guard": "not_checked",
+    "workspace": null,
+    "eval_assets_in_workspace": []
+  },
+  "overall_pass": true,
+  "invalid_reason": null,
+  "input_integrity": {
+    "pass": true,
+    "errors": [],
+    "content_hash_live": "57f596aa9bdd47135b1506dba28d2ae358bb8b6f944acadc5756711c1c38de57",
+    "content_hash_expected": "57f596aa9bdd47135b1506dba28d2ae358bb8b6f944acadc5756711c1c38de57",
+    "paths_live": [
+      "app.log",
+      "config.json",
+      "data/2024.csv",
+      "data/empty.txt",
+      "notes/readme.md",
+      "报表.txt"
+    ],
+    "paths_frozen": [
+      "app.log",
+      "config.json",
+      "data/2024.csv",
+      "data/empty.txt",
+      "notes/readme.md",
+      "报表.txt"
+    ],
+    "ground_truth_sha256": "454ce809f5215bc8abb5160befc470e7a41472a15d1f36bd202600e9aaa16786"
+  },
+  "output_files": [
+    {
+      "path": "response.txt",
+      "sha256": "f1c21b71675f809bb1fd09c79ced53673b437073b56948ea0549200c643910f0",
+      "size": 369,
+      "source": "response-text"
+    }
+  ],
+  "task": "T1",
+  "mode": "response",
+  "run_id": "t1-upload-dry-run",
+  "response_sha256": "f1c21b71675f809bb1fd09c79ced53673b437073b56948ea0549200c643910f0",
+  "product": "synthetic-upload",
+  "expected_paths": [
+    "app.log",
+    "config.json",
+    "data/2024.csv",
+    "data/empty.txt",
+    "notes/readme.md",
+    "报表.txt"
+  ]
+}

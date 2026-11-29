@@ -1,0 +1,194 @@
+[
+  {
+    "case": "fixture",
+    "process_exit": 0,
+    "response_ok": true,
+    "batches": [
+      {
+        "bytes": 28860,
+        "format": "application/json",
+        "contains_response_event": true,
+        "contains_fixture_returned_model": false,
+        "contains_response_model_key": false,
+        "selected_model_keys": [
+          [
+            "model",
+            "harness-alias"
+          ],
+          [
+            "model",
+            "harness-alias"
+          ],
+          [
+            "model",
+            "harness-alias"
+          ],
+          [
+            "model",
+            "harness-alias"
+          ],
+          [
+            "model",
+            "harness-alias"
+          ],
+          [
+            "model",
+            "harness-alias"
+          ],
+          [
+            "model",
+            "harness-alias"
+          ],
+          [
+            "model",
+            "harness-alias"
+          ],
+          [
+            "model",
+            "harness-alias"
+          ],
+          [
+            "model",
+            "harness-alias"
+          ]
+        ]
+      }
+    ],
+    "diagnostic_errors": []
+  },
+  {
+    "case": "configured_provider",
+    "process_exit": 0,
+    "response_ok": true,
+    "batches": [
+      {
+        "bytes": 14492,
+        "format": "application/json",
+        "contains_response_event": false,
+        "contains_fixture_returned_model": false,
+        "contains_response_model_key": false,
+        "selected_model_keys": [
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ]
+        ]
+      },
+      {
+        "bytes": 4260,
+        "format": "application/json",
+        "contains_response_event": false,
+        "contains_fixture_returned_model": false,
+        "contains_response_model_key": false,
+        "selected_model_keys": [
+          [
+            "model",
+            "gpt-6.2-sol"
+          ]
+        ]
+      },
+      {
+        "bytes": 60422,
+        "format": "application/json",
+        "contains_response_event": true,
+        "contains_fixture_returned_model": false,
+        "contains_response_model_key": false,
+        "selected_model_keys": [
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ],
+          [
+            "model",
+            "gpt-6.2-sol"
+          ]
+        ]
+      },
+      {
+        "bytes": 1983,
+        "format": "application/json",
+        "contains_response_event": false,
+        "contains_fixture_returned_model": false,
+        "contains_response_model_key": false,
+        "selected_model_keys": []
+      }
+    ],
+    "diagnostic_errors": []
+  }
+]

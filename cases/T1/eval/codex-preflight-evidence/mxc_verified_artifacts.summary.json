@@ -1,0 +1,11 @@
+{
+  "prompt": "Use one PowerShell tool call to read input.txt and write its exact bytes to output.txt in this directory. Do not use the network or request approvals.",
+  "process_exit": 0,
+  "tool_exit_codes": [
+    0
+  ],
+  "command_reported_success": true,
+  "file_matches": true,
+  "input_sha256": "93b056afc755d5d793547b394cf27b4044ea1fbc56335a8df68a9eb39ad12ecd",
+  "output_sha256": "93b056afc755d5d793547b394cf27b4044ea1fbc56335a8df68a9eb39ad12ecd"
+}

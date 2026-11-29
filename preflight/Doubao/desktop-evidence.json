@@ -1,0 +1,12 @@
+﻿{
+    "entry":  "DoubaoWork Windows desktop",
+    "launcher_version":  "2.38.17",
+    "operator":  "user",
+    "input_before_sha256":  "c2814e172c7ffb3fdb3e68a2fe1a544216ec16e774cdb3ee7aefd435a29ae65d",
+    "input_after_sha256":  "c2814e172c7ffb3fdb3e68a2fe1a544216ec16e774cdb3ee7aefd435a29ae65d",
+    "output_sha256":  "c2814e172c7ffb3fdb3e68a2fe1a544216ec16e774cdb3ee7aefd435a29ae65d",
+    "output_bytes":  47,
+    "input_unchanged":  true,
+    "output_matches":  true,
+    "native_task_log_matched":  false
+}

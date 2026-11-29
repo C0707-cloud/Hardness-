@@ -1,0 +1,7 @@
+{
+  "applies_to": "all calls in the synthetic run",
+  "tools": [
+    "read_file",
+    "write_file"
+  ]
+}

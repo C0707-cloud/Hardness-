@@ -1,0 +1,1 @@
+Delivered output/inventory.csv and output/extract.csv.

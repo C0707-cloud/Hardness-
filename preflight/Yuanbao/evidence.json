@@ -1,0 +1,15 @@
+﻿{
+  "client_version": "2.94.0.605",
+  "mode": "专家模式",
+  "domain_required": false,
+  "text_probe": {"expected": "YB-PREFLIGHT-6D92", "observed": "YB-PREFLIGHT-6D92"},
+  "isolation_probe": {"new_conversation": true, "observed": "UNKNOWN"},
+  "attachment_probe": {
+    "file": "synthetic-input.txt",
+    "sha256": "c665eba8ceb6c081c7adbd2eac7df4cb4bdf59898d58e7368946e10e7f9f5d56",
+    "observed_csv": "key,value\ncode,YB-FILE-38e1cabc0f5743b29391e5201662160f\nrows,7",
+    "values_match": true,
+    "native_tool_trace_obtained": false
+  },
+  "settings_visible": ["自动联网搜索", "使用记忆", "授权管理", "数据管理"]
+}

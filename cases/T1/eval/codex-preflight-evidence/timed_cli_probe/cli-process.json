@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "C:\\Users\\[redacted]\\.vscode\\extensions\\openai.chatgpt-26.1120.50957-win32-x64\\bin\\windows-x86_64\\codex.EXE",
+    "exec",
+    "--json",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "workspace-write",
+    "--enable",
+    "prefer_mxc",
+    "--disable",
+    "apps",
+    "-c",
+    "web_search=\"disabled\"",
+    "-m",
+    "gpt-6.2-sol",
+    "-C",
+    "C:\\Users\\[redacted]\\AppData\\Local\\Temp\\harness-codex-timed-y7mkp1_r\\workspace",
+    "-"
+  ],
+  "started_at": "2026-11-27T11:29:55.602040+00:00",
+  "ended_at": "2026-11-27T11:30:09.397311+00:00",
+  "process_exit_code": 0,
+  "visible_tool_items": 1,
+  "line_observed_at": [
+    "2026-11-27T11:29:56.207110+00:00",
+    "2026-11-27T11:29:56.236328+00:00",
+    "2026-11-27T11:29:56.238227+00:00",
+    "2026-11-27T11:30:00.680988+00:00",
+    "2026-11-27T11:30:00.998451+00:00",
+    "2026-11-27T11:30:04.570754+00:00",
+    "2026-11-27T11:30:07.061010+00:00",
+    "2026-11-27T11:30:07.063010+00:00"
+  ],
+  "stop_reason": null,
+  "collector_error": null
+}

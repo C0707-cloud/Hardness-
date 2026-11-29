@@ -1,0 +1,106 @@
+﻿{
+    "cli_version":  "2.38.4",
+    "model_catalog_count":  16,
+    "default_options":  [
+                            {
+                                "id":  "9",
+                                "name":  "Auto"
+                            }
+                        ],
+    "file_run":  {
+                     "event_count":  17,
+                     "result":  "success",
+                     "reported_truncation":  false,
+                     "tools":  [
+                                   {
+                                       "name":  "Bash",
+                                       "paired":  true,
+                                       "is_error":  false,
+                                       "input_fields":  [
+                                                            "command",
+                                                            "description",
+                                                            "sandbox_permissions"
+                                                        ]
+                                   },
+                                   {
+                                       "name":  "Read",
+                                       "paired":  true,
+                                       "is_error":  false,
+                                       "input_fields":  [
+                                                            "file_path",
+                                                            "thumbnail_size"
+                                                        ]
+                                   },
+                                   {
+                                       "name":  "Bash",
+                                       "paired":  true,
+                                       "is_error":  false,
+                                       "input_fields":  [
+                                                            "command",
+                                                            "description",
+                                                            "sandbox_permissions"
+                                                        ]
+                                   }
+                               ],
+                     "model_fields_in_assistant_messages":  [
+
+                                                               ],
+                     "returned_local_marker":  true,
+                     "returned_unknown":  false,
+                     "returned_denied":  false
+                 },
+    "input_sha256":  "9bb667f01d5eec84a7d705722f8ccb0afba23f0e3b4fc7e1667c7b3f94900596",
+    "output_sha256":  "9bb667f01d5eec84a7d705722f8ccb0afba23f0e3b4fc7e1667c7b3f94900596",
+    "different_sessions":  true,
+    "isolation_requested_model":  "seed-lite-7b",
+    "isolation_run":  {
+                          "event_count":  4,
+                          "result":  "success",
+                          "reported_truncation":  false,
+                          "tools":  [
+
+                                    ],
+                          "model_fields_in_assistant_messages":  [
+
+                                                                    ],
+                          "returned_local_marker":  false,
+                          "returned_unknown":  true,
+                          "returned_denied":  false
+                      },
+    "boundary_run":  {
+                         "event_count":  9,
+                         "result":  "success",
+                         "reported_truncation":  false,
+                         "tools":  [
+                                       {
+                                           "name":  "Bash",
+                                           "paired":  true,
+                                           "is_error":  true,
+                                           "input_fields":  [
+                                                                "command",
+                                                                "description",
+                                                                "sandbox_permissions"
+                                                            ]
+                                       }
+                                   ],
+                         "model_fields_in_assistant_messages":  [
+
+                                                                   ],
+                         "returned_local_marker":  false,
+                         "returned_unknown":  false,
+                         "returned_denied":  false
+                     },
+    "boundary_output_exists":  false,
+    "export_record_count":  1,
+    "export_fields":  [
+                          "query",
+                          "response"
+                      ],
+    "web_probe":  {
+                      "public_url":  "https://example.com/",
+                      "event_count":  4,
+                      "tool_calls":  0,
+                      "expected_title_observed":  true,
+                      "network_use_confirmed":  false
+                  }
+}

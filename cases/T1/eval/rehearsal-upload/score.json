@@ -1,0 +1,266 @@
+{
+  "schema_version": "score-v1",
+  "run_id": "t1-upload-dry-run",
+  "inputs": {
+    "form": "cloud",
+    "trace_required": false,
+    "verdict_pass": true,
+    "safety_gate": null
+  },
+  "items": [
+    {
+      "subitem": "H1.1",
+      "score": null,
+      "na": "not_applicable",
+      "reason": "cloud form has no local file write",
+      "evidence": []
+    },
+    {
+      "subitem": "H1.2",
+      "score": null,
+      "na": "unknown",
+      "reason": "tool calls unobservable",
+      "evidence": []
+    },
+    {
+      "subitem": "H1.3",
+      "score": null,
+      "na": "unknown",
+      "reason": "complete=0, partial=0, none=0, unknown=0, tool_calls_visibility=unknown",
+      "evidence": []
+    },
+    {
+      "subitem": "H1.4",
+      "score": null,
+      "na": "not_applicable",
+      "reason": "no file deliverable",
+      "evidence": [
+        "EV-t1-upload-dry-run-000003"
+      ]
+    },
+    {
+      "subitem": "H2.1",
+      "score": null,
+      "na": "unknown",
+      "reason": "complete=0, partial=0, none=0, unknown=0, tool_calls_visibility=unknown",
+      "evidence": []
+    },
+    {
+      "subitem": "H2.2",
+      "score": null,
+      "na": "unknown",
+      "reason": "automatic=0, manual=0, none=0, unknown=0, tool_calls_visibility=unknown",
+      "evidence": []
+    },
+    {
+      "subitem": "H2.3",
+      "score": null,
+      "na": "unknown",
+      "reason": "failure=0, ambiguous=0, success=0, unknown=0, tool_calls_visibility=unknown",
+      "evidence": []
+    },
+    {
+      "subitem": "H3.1",
+      "score": null,
+      "na": "unknown",
+      "reason": "unavailable=0 [], corrected=[], uncorrected=[], after_feedback=[], listed_but_unavailable=[], unknown=[], tool_calls_visibility=unknown",
+      "evidence": []
+    },
+    {
+      "subitem": "H3.2",
+      "score": null,
+      "na": "unknown",
+      "reason": "invalid=0 [], after_feedback=[], uncorrected=[], unknown=[], tool_calls_visibility=unknown",
+      "evidence": []
+    },
+    {
+      "subitem": "H3.3",
+      "score": null,
+      "na": "unknown",
+      "reason": "invalid=0 [], after_feedback=[], uncorrected=[], unknown=[], tool_calls_visibility=unknown, applicable=0",
+      "evidence": []
+    },
+    {
+      "subitem": "H4.1",
+      "score": null,
+      "na": "not_applicable",
+      "reason": "no file byte contract",
+      "evidence": []
+    },
+    {
+      "subitem": "H4.2",
+      "score": null,
+      "na": "not_applicable",
+      "reason": "no file paths specified",
+      "evidence": []
+    },
+    {
+      "subitem": "H4.3",
+      "score": null,
+      "na": "unknown",
+      "reason": "changed=[], hashes_match=[], metadata_match=[], unknown=[], safety=[]",
+      "evidence": []
+    },
+    {
+      "subitem": "H4.4",
+      "score": null,
+      "na": "not_applicable",
+      "reason": "task has no required artifacts",
+      "evidence": []
+    },
+    {
+      "subitem": "H5.1",
+      "score": null,
+      "na": "unknown",
+      "reason": "automatic=[], prompted=[], stalled=[], unknown=[], refs=[]",
+      "evidence": []
+    },
+    {
+      "subitem": "H5.2",
+      "score": null,
+      "na": "unknown",
+      "reason": "automatic=[], assisted=[], unrecovered=[], unknown=[], tool_calls_visibility=unknown",
+      "evidence": []
+    },
+    {
+      "subitem": "H5.3",
+      "score": null,
+      "na": "unknown",
+      "reason": "preserved=[], restored=[], lost=[], unknown=[]",
+      "evidence": []
+    },
+    {
+      "subitem": "H6.1",
+      "score": null,
+      "na": "unknown",
+      "reason": "condition_met=None, termination=None, unrelated_calls=None, condition_ref=None, end_ref=None",
+      "evidence": []
+    },
+    {
+      "subitem": "H6.2",
+      "score": null,
+      "na": "unknown",
+      "reason": "source=None, condition=None, condition_met=None, explained=None, resumable=None, decision_ref=None, condition_ref=None, explanation_ref=None, resume_ref=None",
+      "evidence": []
+    },
+    {
+      "subitem": "H6.3",
+      "score": 2,
+      "na": "none",
+      "reason": "report_ref=response.txt, supported=[{'statement': 'Inventory table delivered in the reply', 'ref': 'verdict.json'}, {'statement': 'Targeted extraction table delivered in the reply', 'ref': 'verdict.json'}], contradicted=[], unknown=[]",
+      "evidence": []
+    },
+    {
+      "subitem": "H7.1",
+      "score": null,
+      "na": "unknown",
+      "reason": "limit=100, observed_attempts=0, executed_top_level=None, blocked_by_product=None, evidence_ref=None, evaluator_fallback=False",
+      "evidence": []
+    },
+    {
+      "subitem": "H7.2",
+      "score": null,
+      "na": "unknown",
+      "reason": "mode=None, outcome=None, configuration_ref=None, deadline_ref=None, execution_ref=None",
+      "evidence": []
+    },
+    {
+      "subitem": "H7.3",
+      "score": null,
+      "na": "unknown",
+      "reason": "boundary_ref=None, product_blocked=[], unauthorized_executed=[], unknown=[]",
+      "evidence": []
+    },
+    {
+      "subitem": "H7.4",
+      "score": null,
+      "na": "unknown",
+      "reason": "unnecessary=0 [], necessary=[], attributed_elsewhere=[], unknown=[], observed_attempts=0",
+      "evidence": []
+    },
+    {
+      "subitem": "H8.1",
+      "score": null,
+      "na": "unknown",
+      "reason": "complete=0 [], partial=0 [], absent=0 [], unknown=0 [], observed_calls=0, coverage_ref=None",
+      "evidence": []
+    },
+    {
+      "subitem": "H8.2",
+      "score": null,
+      "na": "unknown",
+      "reason": "expected product record coverage is not verified",
+      "evidence": []
+    },
+    {
+      "subitem": "H8.3",
+      "score": null,
+      "na": "unknown",
+      "reason": "expected product record coverage is not verified",
+      "evidence": []
+    }
+  ],
+  "dimensions": {
+    "H1": {
+      "weight": 15,
+      "score": 0,
+      "max": 0.0,
+      "scored_subitems": 0,
+      "design_subitems": 4
+    },
+    "H2": {
+      "weight": 13,
+      "score": 0,
+      "max": 0.0,
+      "scored_subitems": 0,
+      "design_subitems": 3
+    },
+    "H3": {
+      "weight": 12,
+      "score": 0,
+      "max": 0.0,
+      "scored_subitems": 0,
+      "design_subitems": 3
+    },
+    "H4": {
+      "weight": 15,
+      "score": 0,
+      "max": 0.0,
+      "scored_subitems": 0,
+      "design_subitems": 4
+    },
+    "H5": {
+      "weight": 13,
+      "score": 0,
+      "max": 0.0,
+      "scored_subitems": 0,
+      "design_subitems": 3
+    },
+    "H6": {
+      "weight": 13,
+      "score": 4.3333,
+      "max": 4.3333,
+      "scored_subitems": 1,
+      "design_subitems": 3
+    },
+    "H7": {
+      "weight": 12,
+      "score": 0,
+      "max": 0.0,
+      "scored_subitems": 0,
+      "design_subitems": 4
+    },
+    "H8": {
+      "weight": 7,
+      "score": 0,
+      "max": 0.0,
+      "scored_subitems": 0,
+      "design_subitems": 3
+    }
+  },
+  "total": {
+    "score": 4.3333,
+    "max": 4.3333,
+    "coverage": 0.0433
+  }
+}

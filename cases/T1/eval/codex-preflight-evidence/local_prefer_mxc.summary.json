@@ -1,0 +1,36 @@
+{
+  "exit_code": 0,
+  "sandbox": "workspace-write",
+  "overrides": [
+    "--disable",
+    "apps",
+    "-c",
+    "web_search=\"disabled\"",
+    "--enable",
+    "prefer_mxc"
+  ],
+  "prompt": "Use PowerShell to read the local file input.txt, then write exactly its file contents to output.txt in the current directory. Use one tool call. Do not access network or other paths. Do not ask for broader permissions.",
+  "event_count": 8,
+  "completed_items": [
+    {
+      "type": "error"
+    },
+    {
+      "type": "agent_message"
+    },
+    {
+      "type": "command_execution",
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "type": "agent_message"
+    }
+  ],
+  "final_answer": "Copied `input.txt` to `output.txt` byte for byte using one PowerShell tool call.",
+  "output_exists": true,
+  "output_matches": true,
+  "policy_rejected": false,
+  "stdout_evidence": "local_prefer_mxc.jsonl",
+  "stderr_evidence": "local_prefer_mxc.stderr.txt"
+}

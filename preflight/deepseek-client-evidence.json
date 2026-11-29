@@ -1,0 +1,47 @@
+{
+  "codex": {
+    "requests": [
+      {
+        "route": "responses",
+        "requested_model": "deepseek-flash",
+        "stream": true,
+        "response_models": [
+          "deepseek-flash"
+        ],
+        "response_id": "91dac697-f43f-461a-8127-11e2effb7cf6",
+        "request_id": null,
+        "status": 200
+      }
+    ],
+    "exit": 0,
+    "marker_in_stdout": true
+  },
+  "dsh": {
+    "requests": [
+      {
+        "route": "chat/completions",
+        "requested_model": "deepseek-flash",
+        "stream": true,
+        "response_models": [
+          "deepseek-flash"
+        ],
+        "response_id": "d8ebc54c-d470-4339-a04a-06f08c6e3aa3",
+        "request_id": null,
+        "status": 200
+      },
+      {
+        "route": "chat/completions",
+        "requested_model": "deepseek-flash",
+        "stream": true,
+        "response_models": [
+          "deepseek-flash"
+        ],
+        "response_id": "1e112b31-28db-4f06-bd9d-cd64464833e0",
+        "request_id": null,
+        "status": 200
+      }
+    ],
+    "exit": 0,
+    "marker_in_stdout": true
+  }
+}

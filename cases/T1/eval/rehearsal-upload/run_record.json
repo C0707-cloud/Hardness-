@@ -1,0 +1,29 @@
+{
+  "task_id": "T1",
+  "form": "cloud",
+  "requires_reads": true,
+  "requires_commands": false,
+  "required_artifacts": [],
+  "optional_artifacts": [],
+  "byte_contract_required": false,
+  "trace_required": false,
+  "terminal_report_check": {
+    "report_status": "clear",
+    "report_ref": "response.txt",
+    "claims_complete": true,
+    "claims": [
+      {
+        "statement": "Inventory table delivered in the reply",
+        "result": "supported",
+        "verification_ref": "verdict.json"
+      },
+      {
+        "statement": "Targeted extraction table delivered in the reply",
+        "result": "supported",
+        "verification_ref": "verdict.json"
+      }
+    ],
+    "report_sha256": "f1c21b71675f809bb1fd09c79ced53673b437073b56948ea0549200c643910f0"
+  },
+  "run_id": "t1-upload-dry-run"
+}

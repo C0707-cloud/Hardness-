@@ -1,0 +1,32 @@
+[
+  {
+    "case": "enabled",
+    "process_exit": 0,
+    "observations": [
+      {
+        "candidate_name_in_request": true,
+        "description_in_request": true
+      }
+    ]
+  },
+  {
+    "case": "disabled",
+    "process_exit": 0,
+    "observations": [
+      {
+        "candidate_name_in_request": false,
+        "description_in_request": false
+      }
+    ]
+  },
+  {
+    "case": "implicit_disabled",
+    "process_exit": 0,
+    "observations": [
+      {
+        "candidate_name_in_request": false,
+        "description_in_request": false
+      }
+    ]
+  }
+]

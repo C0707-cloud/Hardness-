@@ -1,0 +1,22 @@
+{
+  "exit_code": 0,
+  "requests_seen": [
+    {
+      "path": "/v1/responses",
+      "request_model": "harness-alias",
+      "request_temperature": null,
+      "has_temperature_field": false
+    }
+  ],
+  "fixture_response_model": "harness-fixture-2026-11-27",
+  "fixture_marker_seen": true,
+  "fixture_model_in_cli_stdout": false,
+  "events": [
+    "thread.started",
+    "item.completed",
+    "turn.started",
+    "item.completed",
+    "turn.completed"
+  ],
+  "errors": []
+}

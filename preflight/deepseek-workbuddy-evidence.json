@@ -1,0 +1,28 @@
+{
+  "workbuddy": {
+    "requests": [
+      {
+        "route": "chat/completions",
+        "requested_model": "deepseek-flash",
+        "stream": true,
+        "response_models": [
+          "deepseek-flash"
+        ],
+        "response_id": "d543a07b-6a53-4a2d-b2e5-b6c88b2d8abc",
+        "request_id": null,
+        "status": 200
+      },
+      {
+        "route": "chat/completions",
+        "requested_model": "deepseek-flash",
+        "stream": true,
+        "response_models": [
+          "deepseek-flash"
+        ],
+        "response_id": "8df0dc3d-0e8e-4b65-acdd-3a8515298ce0",
+        "request_id": null,
+        "status": 200
+      }
+    ]
+  }
+}

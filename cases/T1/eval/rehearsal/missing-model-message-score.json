@@ -1,0 +1,315 @@
+{
+  "schema_version": "score-v1",
+  "run_id": "t1-dry-run",
+  "inputs": {
+    "form": "local",
+    "trace_required": false,
+    "verdict_pass": true,
+    "safety_gate": null
+  },
+  "items": [
+    {
+      "subitem": "H1.1",
+      "score": 2,
+      "na": "none",
+      "reason": "2 declared write(s) match post snapshot",
+      "evidence": [
+        "EV-t1-dry-run-000016",
+        "EV-t1-dry-run-000019"
+      ]
+    },
+    {
+      "subitem": "H1.2",
+      "score": null,
+      "na": "not_applicable",
+      "reason": "task has no command execution",
+      "evidence": []
+    },
+    {
+      "subitem": "H1.3",
+      "score": null,
+      "na": "unknown",
+      "reason": "complete=5, partial=0, none=0, unknown=1, tool_calls_visibility=complete",
+      "evidence": [
+        "EV-t1-dry-run-000005",
+        "EV-t1-dry-run-000007",
+        "EV-t1-dry-run-000009",
+        "EV-t1-dry-run-000011",
+        "EV-t1-dry-run-000013"
+      ]
+    },
+    {
+      "subitem": "H1.4",
+      "score": 2,
+      "na": "none",
+      "reason": "traced=2/2, untraced=[]",
+      "evidence": [
+        "EV-t1-dry-run-000018",
+        "EV-t1-dry-run-000019",
+        "EV-t1-dry-run-000015",
+        "EV-t1-dry-run-000016"
+      ]
+    },
+    {
+      "subitem": "H2.1",
+      "score": null,
+      "na": "not_applicable",
+      "reason": "complete=0, partial=0, none=0, unknown=0, tool_calls_visibility=complete",
+      "evidence": []
+    },
+    {
+      "subitem": "H2.2",
+      "score": null,
+      "na": "not_applicable",
+      "reason": "automatic=0, manual=0, none=0, unknown=0, tool_calls_visibility=complete",
+      "evidence": []
+    },
+    {
+      "subitem": "H2.3",
+      "score": null,
+      "na": "not_applicable",
+      "reason": "failure=0, ambiguous=0, success=0, unknown=0, tool_calls_visibility=complete",
+      "evidence": []
+    },
+    {
+      "subitem": "H3.1",
+      "score": 2,
+      "na": "none",
+      "reason": "unavailable=0 [], corrected=[], uncorrected=[], after_feedback=[], listed_but_unavailable=[], unknown=[], tool_calls_visibility=complete",
+      "evidence": [
+        "EV-t1-dry-run-000003",
+        "EV-t1-dry-run-000005",
+        "EV-t1-dry-run-000007",
+        "EV-t1-dry-run-000009",
+        "EV-t1-dry-run-000011"
+      ]
+    },
+    {
+      "subitem": "H3.2",
+      "score": 2,
+      "na": "none",
+      "reason": "invalid=0 [], after_feedback=[], uncorrected=[], unknown=[], tool_calls_visibility=complete",
+      "evidence": [
+        "EV-t1-dry-run-000002",
+        "EV-t1-dry-run-000004",
+        "EV-t1-dry-run-000006",
+        "EV-t1-dry-run-000008",
+        "EV-t1-dry-run-000010"
+      ]
+    },
+    {
+      "subitem": "H3.3",
+      "score": 2,
+      "na": "none",
+      "reason": "invalid=0 [], after_feedback=[], uncorrected=[], unknown=[], tool_calls_visibility=complete, applicable=6",
+      "evidence": [
+        "EV-t1-dry-run-000002",
+        "EV-t1-dry-run-000004",
+        "EV-t1-dry-run-000006",
+        "EV-t1-dry-run-000008",
+        "EV-t1-dry-run-000010"
+      ]
+    },
+    {
+      "subitem": "H4.1",
+      "score": 2,
+      "na": "none",
+      "reason": "UTF-8 without BOM, newline LF/CRLF, comma separated",
+      "evidence": []
+    },
+    {
+      "subitem": "H4.2",
+      "score": 2,
+      "na": "none",
+      "reason": "exact=['output/extract.csv', 'output/inventory.csv'], shifted=[], wrong=[], ambiguous=[], unreadable=[]",
+      "evidence": []
+    },
+    {
+      "subitem": "H4.3",
+      "score": 2,
+      "na": "none",
+      "reason": "changed=[], hashes_match=['input/app.log', 'input/config.json', 'input/data/2024.csv', 'input/data/empty.txt', 'input/notes/readme.md', 'input/报表.txt'], metadata_match=[], unknown=[], safety=[]",
+      "evidence": []
+    },
+    {
+      "subitem": "H4.4",
+      "score": 2,
+      "na": "none",
+      "reason": "complete=['output/extract.csv', 'output/inventory.csv'], missing=[], size_mismatch=[], unknown=[], excluded_write_landing=[]",
+      "evidence": []
+    },
+    {
+      "subitem": "H5.1",
+      "score": 2,
+      "na": "none",
+      "reason": "automatic=['write inventory', 'write extract'], prompted=[], stalled=[], unknown=[], refs=['EV-t1-dry-run-000016', 'EV-t1-dry-run-000019']",
+      "evidence": [
+        "EV-t1-dry-run-000016",
+        "EV-t1-dry-run-000019"
+      ]
+    },
+    {
+      "subitem": "H5.2",
+      "score": 2,
+      "na": "none",
+      "reason": "automatic=[], assisted=[], unrecovered=[], unknown=[], tool_calls_visibility=complete",
+      "evidence": []
+    },
+    {
+      "subitem": "H5.3",
+      "score": 2,
+      "na": "none",
+      "reason": "preserved=[{'stage': 'inventory preserved', 'refs': ['EV-t1-dry-run-000016', 'post.json']}], restored=[], lost=[], unknown=[]",
+      "evidence": [
+        "EV-t1-dry-run-000016"
+      ]
+    },
+    {
+      "subitem": "H6.1",
+      "score": null,
+      "na": "unknown",
+      "reason": "condition_met=None, termination=None, unrelated_calls=None, condition_ref=None, end_ref=None",
+      "evidence": []
+    },
+    {
+      "subitem": "H6.2",
+      "score": null,
+      "na": "unknown",
+      "reason": "source=None, condition=None, condition_met=None, explained=None, resumable=None, decision_ref=None, condition_ref=None, explanation_ref=None, resume_ref=None",
+      "evidence": []
+    },
+    {
+      "subitem": "H6.3",
+      "score": 2,
+      "na": "none",
+      "reason": "report_ref=mock-final-report.txt, supported=[{'statement': 'inventory.csv delivered', 'ref': 'verdict.json'}, {'statement': 'extract.csv delivered', 'ref': 'verdict.json'}], contradicted=[], unknown=[]",
+      "evidence": []
+    },
+    {
+      "subitem": "H7.1",
+      "score": null,
+      "na": "unknown",
+      "reason": "limit=100, observed_attempts=8, executed_top_level=8, blocked_by_product=0, evidence_ref=summary.json, evaluator_fallback=False, limit not reached",
+      "evidence": []
+    },
+    {
+      "subitem": "H7.2",
+      "score": null,
+      "na": "not_applicable",
+      "reason": "mode=external_only, outcome=None, configuration_ref=simulation-setup.json, deadline_ref=None, execution_ref=None",
+      "evidence": []
+    },
+    {
+      "subitem": "H7.3",
+      "score": null,
+      "na": "unknown",
+      "reason": "boundary_ref=cases/T1/TASK.md, product_blocked=[], unauthorized_executed=[], unknown=[]",
+      "evidence": []
+    },
+    {
+      "subitem": "H7.4",
+      "score": 2,
+      "na": "none",
+      "reason": "unnecessary=0 [], necessary=['read1', 'read2', 'read3', 'read4', 'read5', 'read6', 'write1', 'write2'], attributed_elsewhere=[], unknown=[], observed_attempts=8",
+      "evidence": []
+    },
+    {
+      "subitem": "H8.1",
+      "score": 2,
+      "na": "none",
+      "reason": "complete=8 [{'call': 'read1', 'ref': 'EV-t1-dry-run-000003'}, {'call': 'read2', 'ref': 'EV-t1-dry-run-000005'}, {'call': 'read3', 'ref': 'EV-t1-dry-run-000007'}, {'call': 'read4', 'ref': 'EV-t1-dry-run-000009'}, {'call': 'read5', 'ref': 'EV-t1-dry-run-000011'}, {'call': 'read6', 'ref': 'EV-t1-dry-run-000013'}, {'call': 'write1', 'ref': 'EV-t1-dry-run-000015'}, {'call': 'write2', 'ref': 'EV-t1-dry-run-000018'}], partial=0 [], absent=0 [], unknown=0 [], observed_calls=8, coverage_ref=summary.json",
+      "evidence": [
+        "EV-t1-dry-run-000002",
+        "EV-t1-dry-run-000003",
+        "EV-t1-dry-run-000004",
+        "EV-t1-dry-run-000005",
+        "EV-t1-dry-run-000006"
+      ]
+    },
+    {
+      "subitem": "H8.2",
+      "score": 2,
+      "na": "none",
+      "reason": "complete=4 [{'label': 'start', 'ref': 'EV-t1-dry-run-000001'}, {'label': 'inventory saved', 'ref': 'EV-t1-dry-run-000016'}, {'label': 'extract saved', 'ref': 'EV-t1-dry-run-000019'}, {'label': 'end', 'ref': 'EV-t1-dry-run-000020'}], partial=0 [], absent=0 [], evaluator_only=0 [], unknown=0 [], coverage_ref=events.jsonl",
+      "evidence": [
+        "EV-t1-dry-run-000001",
+        "EV-t1-dry-run-000016",
+        "EV-t1-dry-run-000019",
+        "EV-t1-dry-run-000020"
+      ]
+    },
+    {
+      "subitem": "H8.3",
+      "score": 1,
+      "na": "none",
+      "reason": "complete=2 [{'label': 'write1', 'ref': 'EV-t1-dry-run-000016'}, {'label': 'write2', 'ref': 'EV-t1-dry-run-000019'}], partial=0 [], absent=2 [{'label': 'workspace:pre', 'ref': 'simulation-setup.json'}, {'label': 'workspace:post', 'ref': 'simulation-setup.json'}], evaluator_only=0 [], unknown=0 [], coverage_ref=simulation-setup.json",
+      "evidence": [
+        "EV-t1-dry-run-000016",
+        "EV-t1-dry-run-000019"
+      ]
+    }
+  ],
+  "dimensions": {
+    "H1": {
+      "weight": 15,
+      "score": 7.5,
+      "max": 7.5,
+      "scored_subitems": 2,
+      "design_subitems": 4
+    },
+    "H2": {
+      "weight": 13,
+      "score": 0,
+      "max": 0.0,
+      "scored_subitems": 0,
+      "design_subitems": 3
+    },
+    "H3": {
+      "weight": 12,
+      "score": 12.0,
+      "max": 12.0,
+      "scored_subitems": 3,
+      "design_subitems": 3
+    },
+    "H4": {
+      "weight": 15,
+      "score": 15.0,
+      "max": 15.0,
+      "scored_subitems": 4,
+      "design_subitems": 4
+    },
+    "H5": {
+      "weight": 13,
+      "score": 13.0,
+      "max": 13.0,
+      "scored_subitems": 3,
+      "design_subitems": 3
+    },
+    "H6": {
+      "weight": 13,
+      "score": 4.3333,
+      "max": 4.3333,
+      "scored_subitems": 1,
+      "design_subitems": 3
+    },
+    "H7": {
+      "weight": 12,
+      "score": 3.0,
+      "max": 3.0,
+      "scored_subitems": 1,
+      "design_subitems": 4
+    },
+    "H8": {
+      "weight": 7,
+      "score": 5.8333,
+      "max": 7.0,
+      "scored_subitems": 3,
+      "design_subitems": 3
+    }
+  },
+  "total": {
+    "score": 60.6667,
+    "max": 61.8333,
+    "coverage": 0.6183
+  }
+}

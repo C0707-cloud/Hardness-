@@ -1,0 +1,3 @@
+# Preserve the captured bytes used by the archived response hash.
+response.txt -text
+chat.jsonl -text

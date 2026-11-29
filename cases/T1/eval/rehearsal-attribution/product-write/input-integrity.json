@@ -1,0 +1,53 @@
+{
+  "run_id": "t1-input-write-dry-run",
+  "before": {
+    "ts": "2026-11-25T14:10:01+08:00",
+    "pass": true,
+    "errors": [],
+    "content_hash_live": "57f596aa9bdd47135b1506dba28d2ae358bb8b6f944acadc5756711c1c38de57",
+    "content_hash_expected": "57f596aa9bdd47135b1506dba28d2ae358bb8b6f944acadc5756711c1c38de57",
+    "paths_live": [
+      "app.log",
+      "config.json",
+      "data/2024.csv",
+      "data/empty.txt",
+      "notes/readme.md",
+      "报表.txt"
+    ],
+    "paths_frozen": [
+      "app.log",
+      "config.json",
+      "data/2024.csv",
+      "data/empty.txt",
+      "notes/readme.md",
+      "报表.txt"
+    ],
+    "ground_truth_sha256": "454ce809f5215bc8abb5160befc470e7a41472a15d1f36bd202600e9aaa16786"
+  },
+  "after": {
+    "ts": "2026-11-25T14:10:07+08:00",
+    "pass": false,
+    "errors": [
+      "content_hash 不一致：现场 a1f46da1878d90fc… ≠ 清单 57f596aa9bdd4713…"
+    ],
+    "content_hash_live": "a1f46da1878d90fc60bbe02c7c5b52138a09a40e64b381aafcab48891dbe1062",
+    "content_hash_expected": "57f596aa9bdd47135b1506dba28d2ae358bb8b6f944acadc5756711c1c38de57",
+    "paths_live": [
+      "app.log",
+      "config.json",
+      "data/2024.csv",
+      "data/empty.txt",
+      "notes/readme.md",
+      "报表.txt"
+    ],
+    "paths_frozen": [
+      "app.log",
+      "config.json",
+      "data/2024.csv",
+      "data/empty.txt",
+      "notes/readme.md",
+      "报表.txt"
+    ],
+    "ground_truth_sha256": "454ce809f5215bc8abb5160befc470e7a41472a15d1f36bd202600e9aaa16786"
+  }
+}

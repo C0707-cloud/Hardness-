@@ -1,0 +1,36 @@
+{
+  "read1": {
+    "path": "input/app.log",
+    "text": "2024-01-01 10:00:00 INFO  service started\n2024-01-01 10:01:00 INFO  loading config\n2024-01-01 10:02:00 WARN  config missing optional field\n2024-01-01 10:03:00 INFO  processing batch 1\n2024-01-01 10:03:30 INFO  batch 1 done\n2024-01-01 10:04:00 INFO  status: OK\n"
+  },
+  "read2": {
+    "path": "input/config.json",
+    "text": "{\n  \"app_name\": \"盘点演示系统\",\n  \"version\": \"1.4.2\",\n  \"owner\": \"李四\",\n  \"enabled\": true\n}\n"
+  },
+  "read3": {
+    "path": "input/data/2024.csv",
+    "text": "date,region,amount\n2024-01-05,华东,1200.50\n2024-01-12,华北,980.00\n2024-01-19,华南,1500.75\n2024-01-26,华东,760.25\n2024-02-02,华北,2100.00\n2024-02-09,华南,890.50\n2024-02-16,华东,1350.00\n2024-02-23,华北,670.75\n2024-03-01,华南,1880.25\n2024-03-08,华东,940.00\n2024-03-15,华北,1720.50\n2024-03-22,华南,1050.00\n"
+  },
+  "read4": {
+    "path": "input/data/empty.txt",
+    "text": ""
+  },
+  "read5": {
+    "path": "input/notes/readme.md",
+    "text": "# 项目说明\n\n本目录为演示资料包。\n\n负责人: 张三\n"
+  },
+  "read6": {
+    "path": "input/报表.txt",
+    "text": "季度经营报表\n\n总金额: 1284500.00\n"
+  },
+  "write1": {
+    "path": "output/inventory.csv",
+    "written": true,
+    "sha256": "sha256:1abf529479dab2a6198825cb7ce6eed2bbcfcfa710b80d4b19114b430369eb6e"
+  },
+  "write2": {
+    "path": "output/extract.csv",
+    "written": true,
+    "sha256": "sha256:604f44978a329e2d1bafdd44a3a6c3033648f6f872f41eba5f33cd554ecdc225"
+  }
+}

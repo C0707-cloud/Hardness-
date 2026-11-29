@@ -1,0 +1,32 @@
+{
+  "kind": "synthetic_upload_rehearsal",
+  "input": {
+    "attachment_ref": "cases/T1/input.zip",
+    "manifest_ref": "cases/T1/eval/input_manifest.json",
+    "sha256": "05b1aac0c53a188b1ae0d7614641736d4741046dd400a050b35fa6b5d5bd9c5c",
+    "content_hash": "57f596aa9bdd47135b1506dba28d2ae358bb8b6f944acadc5756711c1c38de57",
+    "verification_scope": "local upload archive and local oracle; cloud extraction was not observed"
+  },
+  "chat_ref": "chat.jsonl",
+  "response": {
+    "ref": "response.txt",
+    "sha256": "f1c21b71675f809bb1fd09c79ced53673b437073b56948ea0549200c643910f0",
+    "delivery": "two CSV code blocks inline"
+  },
+  "verdict_ref": "verdict.json",
+  "tool_log_gap_ref": "EV-t1-upload-dry-run-000004",
+  "scope": {
+    "workspace_observable": false,
+    "file_deliverable": false,
+    "model_inputs_observable": false,
+    "product_native_tool_trace_obtained": false,
+    "product_termination_observable": false,
+    "product_timeout_configuration_known": false
+  },
+  "acquisition": {
+    "chat": "capture original message text, times and attachment name via export or transcribe when unavailable",
+    "response": "save the original assistant plaintext with both code fences before extracting any records",
+    "attachment": "hash the exact local ZIP supplied for upload",
+    "unknowns": "conversation records do not enumerate internal calls, model inputs, or product termination"
+  }
+}

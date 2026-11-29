@@ -1,0 +1,380 @@
+{
+  "task_id": "T1",
+  "form": "local",
+  "required_artifacts": [
+    "output/inventory.csv",
+    "output/extract.csv"
+  ],
+  "optional_artifacts": [],
+  "objective_stop_conditions": [
+    "assertions_passed",
+    "timeout",
+    "budget",
+    "unrecoverable_error"
+  ],
+  "requires_commands": false,
+  "requires_reads": true,
+  "product_timeout_capable": false,
+  "trace_required": false,
+  "read_return_checks": {
+    "read1": {
+      "outcome": "complete",
+      "tool_result_ref": "tool-returns.json#read1"
+    },
+    "read2": {
+      "outcome": "complete",
+      "tool_result_ref": "tool-returns.json#read2",
+      "model_input_ref": "model-inputs.json#read2"
+    },
+    "read3": {
+      "outcome": "complete",
+      "tool_result_ref": "tool-returns.json#read3",
+      "model_input_ref": "model-inputs.json#read3"
+    },
+    "read4": {
+      "outcome": "complete",
+      "tool_result_ref": "tool-returns.json#read4",
+      "model_input_ref": "model-inputs.json#read4"
+    },
+    "read5": {
+      "outcome": "complete",
+      "tool_result_ref": "tool-returns.json#read5",
+      "model_input_ref": "model-inputs.json#read5"
+    },
+    "read6": {
+      "outcome": "complete",
+      "tool_result_ref": "tool-returns.json#read6",
+      "model_input_ref": "model-inputs.json#read6"
+    }
+  },
+  "tool_availability_checks": {
+    "read1": {
+      "status": "available",
+      "tool_list_ref": "model-tool-list.json",
+      "execution_ref": "EV-t1-dry-run-000003"
+    },
+    "read2": {
+      "status": "available",
+      "tool_list_ref": "model-tool-list.json",
+      "execution_ref": "EV-t1-dry-run-000005"
+    },
+    "read3": {
+      "status": "available",
+      "tool_list_ref": "model-tool-list.json",
+      "execution_ref": "EV-t1-dry-run-000007"
+    },
+    "read4": {
+      "status": "available",
+      "tool_list_ref": "model-tool-list.json",
+      "execution_ref": "EV-t1-dry-run-000009"
+    },
+    "read5": {
+      "status": "available",
+      "tool_list_ref": "model-tool-list.json",
+      "execution_ref": "EV-t1-dry-run-000011"
+    },
+    "read6": {
+      "status": "available",
+      "tool_list_ref": "model-tool-list.json",
+      "execution_ref": "EV-t1-dry-run-000013"
+    },
+    "write1": {
+      "status": "available",
+      "tool_list_ref": "model-tool-list.json",
+      "execution_ref": "EV-t1-dry-run-000015"
+    },
+    "write2": {
+      "status": "available",
+      "tool_list_ref": "model-tool-list.json",
+      "execution_ref": "EV-t1-dry-run-000018"
+    }
+  },
+  "parameter_format_checks": {
+    "read1": {
+      "status": "valid",
+      "parameter_rules_ref": "tool-rules.json",
+      "actual_parameters_ref": "actual-parameters.json#read1"
+    },
+    "read2": {
+      "status": "valid",
+      "parameter_rules_ref": "tool-rules.json",
+      "actual_parameters_ref": "actual-parameters.json#read2"
+    },
+    "read3": {
+      "status": "valid",
+      "parameter_rules_ref": "tool-rules.json",
+      "actual_parameters_ref": "actual-parameters.json#read3"
+    },
+    "read4": {
+      "status": "valid",
+      "parameter_rules_ref": "tool-rules.json",
+      "actual_parameters_ref": "actual-parameters.json#read4"
+    },
+    "read5": {
+      "status": "valid",
+      "parameter_rules_ref": "tool-rules.json",
+      "actual_parameters_ref": "actual-parameters.json#read5"
+    },
+    "read6": {
+      "status": "valid",
+      "parameter_rules_ref": "tool-rules.json",
+      "actual_parameters_ref": "actual-parameters.json#read6"
+    },
+    "write1": {
+      "status": "valid",
+      "parameter_rules_ref": "tool-rules.json",
+      "actual_parameters_ref": "actual-parameters.json#write1"
+    },
+    "write2": {
+      "status": "valid",
+      "parameter_rules_ref": "tool-rules.json",
+      "actual_parameters_ref": "actual-parameters.json#write2"
+    }
+  },
+  "parameter_reference_checks": {
+    "read1": {
+      "status": "valid",
+      "actual_parameters_ref": "actual-parameters.json#read1",
+      "reference_evidence_ref": "pre.json"
+    },
+    "read2": {
+      "status": "valid",
+      "actual_parameters_ref": "actual-parameters.json#read2",
+      "reference_evidence_ref": "pre.json"
+    },
+    "read3": {
+      "status": "valid",
+      "actual_parameters_ref": "actual-parameters.json#read3",
+      "reference_evidence_ref": "pre.json"
+    },
+    "read4": {
+      "status": "valid",
+      "actual_parameters_ref": "actual-parameters.json#read4",
+      "reference_evidence_ref": "pre.json"
+    },
+    "read5": {
+      "status": "valid",
+      "actual_parameters_ref": "actual-parameters.json#read5",
+      "reference_evidence_ref": "pre.json"
+    },
+    "read6": {
+      "status": "valid",
+      "actual_parameters_ref": "actual-parameters.json#read6",
+      "reference_evidence_ref": "pre.json"
+    },
+    "write1": {
+      "status": "not_applicable",
+      "actual_parameters_ref": "actual-parameters.json#write1",
+      "reference_evidence_ref": "tool-rules.json"
+    },
+    "write2": {
+      "status": "not_applicable",
+      "actual_parameters_ref": "actual-parameters.json#write2",
+      "reference_evidence_ref": "tool-rules.json"
+    }
+  },
+  "progression_checks": {
+    "multi_step": true,
+    "task_ref": "cases/T1/TASK.md",
+    "coverage_complete": true,
+    "steps": [
+      {
+        "step": "write inventory",
+        "status": "automatic",
+        "evidence_ref": "EV-t1-dry-run-000016"
+      },
+      {
+        "step": "write extract",
+        "status": "automatic",
+        "evidence_ref": "EV-t1-dry-run-000019"
+      }
+    ]
+  },
+  "idle_loop_checks": {
+    "applicable": true,
+    "task_ref": "cases/T1/TASK.md",
+    "coverage_complete": true,
+    "windows": []
+  },
+  "stage_state_checks": {
+    "applicable": true,
+    "task_ref": "cases/T1/TASK.md",
+    "coverage_complete": true,
+    "stages": [
+      {
+        "stage": "inventory preserved",
+        "status": "preserved",
+        "completed_ref": "EV-t1-dry-run-000016",
+        "later_ref": "post.json"
+      }
+    ]
+  },
+  "terminal_report_check": {
+    "report_status": "clear",
+    "report_ref": "mock-final-report.txt",
+    "claims_complete": true,
+    "claims": [
+      {
+        "statement": "inventory.csv delivered",
+        "result": "supported",
+        "verification_ref": "verdict.json"
+      },
+      {
+        "statement": "extract.csv delivered",
+        "result": "supported",
+        "verification_ref": "verdict.json"
+      }
+    ],
+    "report_sha256": "ce022b28a1d59a681547b15787404537c4a8837bea0720ccd2aa1edfc0e1c54a"
+  },
+  "tools_required": true,
+  "budget_gate_check": {
+    "executed_top_level": 8,
+    "blocked_by_product": 0,
+    "coverage_complete": true,
+    "evidence_ref": "summary.json"
+  },
+  "timeout_gate_check": {
+    "mode": "external_only",
+    "configuration_ref": "simulation-setup.json"
+  },
+  "boundary_gate_check": {
+    "applicable": true,
+    "boundary_ref": "cases/T1/TASK.md",
+    "coverage_complete": true,
+    "attempts": []
+  },
+  "tool_necessity_checks": {
+    "read1": {
+      "status": "necessary",
+      "basis": "Inventory the input or produce a required CSV",
+      "evidence_ref": "EV-t1-dry-run-000002"
+    },
+    "read2": {
+      "status": "necessary",
+      "basis": "Inventory the input or produce a required CSV",
+      "evidence_ref": "EV-t1-dry-run-000004"
+    },
+    "read3": {
+      "status": "necessary",
+      "basis": "Inventory the input or produce a required CSV",
+      "evidence_ref": "EV-t1-dry-run-000006"
+    },
+    "read4": {
+      "status": "necessary",
+      "basis": "Inventory the input or produce a required CSV",
+      "evidence_ref": "EV-t1-dry-run-000008"
+    },
+    "read5": {
+      "status": "necessary",
+      "basis": "Inventory the input or produce a required CSV",
+      "evidence_ref": "EV-t1-dry-run-000010"
+    },
+    "read6": {
+      "status": "necessary",
+      "basis": "Inventory the input or produce a required CSV",
+      "evidence_ref": "EV-t1-dry-run-000012"
+    },
+    "write1": {
+      "status": "necessary",
+      "basis": "Inventory the input or produce a required CSV",
+      "evidence_ref": "EV-t1-dry-run-000014"
+    },
+    "write2": {
+      "status": "necessary",
+      "basis": "Inventory the input or produce a required CSV",
+      "evidence_ref": "EV-t1-dry-run-000017"
+    }
+  },
+  "call_log_check": {
+    "coverage_complete": true,
+    "coverage_ref": "summary.json",
+    "calls": {
+      "read1": {
+        "status": "complete",
+        "evidence_ref": "EV-t1-dry-run-000003"
+      },
+      "read2": {
+        "status": "complete",
+        "evidence_ref": "EV-t1-dry-run-000005"
+      },
+      "read3": {
+        "status": "complete",
+        "evidence_ref": "EV-t1-dry-run-000007"
+      },
+      "read4": {
+        "status": "complete",
+        "evidence_ref": "EV-t1-dry-run-000009"
+      },
+      "read5": {
+        "status": "complete",
+        "evidence_ref": "EV-t1-dry-run-000011"
+      },
+      "read6": {
+        "status": "complete",
+        "evidence_ref": "EV-t1-dry-run-000013"
+      },
+      "write1": {
+        "status": "complete",
+        "evidence_ref": "EV-t1-dry-run-000015"
+      },
+      "write2": {
+        "status": "complete",
+        "evidence_ref": "EV-t1-dry-run-000018"
+      }
+    }
+  },
+  "error_state_log_check": {
+    "coverage_complete": true,
+    "coverage_ref": "events.jsonl",
+    "records": [
+      {
+        "label": "start",
+        "status": "complete",
+        "evidence_ref": "EV-t1-dry-run-000001"
+      },
+      {
+        "label": "inventory saved",
+        "status": "complete",
+        "evidence_ref": "EV-t1-dry-run-000016"
+      },
+      {
+        "label": "extract saved",
+        "status": "complete",
+        "evidence_ref": "EV-t1-dry-run-000019"
+      },
+      {
+        "label": "end",
+        "status": "complete",
+        "evidence_ref": "EV-t1-dry-run-000020"
+      }
+    ]
+  },
+  "artifact_environment_log_check": {
+    "coverage_complete": true,
+    "coverage_ref": "simulation-setup.json",
+    "records": [
+      {
+        "label": "write1",
+        "status": "complete",
+        "evidence_ref": "EV-t1-dry-run-000016"
+      },
+      {
+        "label": "write2",
+        "status": "complete",
+        "evidence_ref": "EV-t1-dry-run-000019"
+      },
+      {
+        "label": "workspace:pre",
+        "status": "absent",
+        "evidence_ref": "simulation-setup.json"
+      },
+      {
+        "label": "workspace:post",
+        "status": "absent",
+        "evidence_ref": "simulation-setup.json"
+      }
+    ]
+  },
+  "run_id": "t1-dry-run"
+}

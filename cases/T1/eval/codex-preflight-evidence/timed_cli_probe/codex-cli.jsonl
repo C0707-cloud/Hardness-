@@ -1,0 +1,8 @@
+{"type":"thread.started","thread_id":"01a21cc4-e75b-77d1-9b18-178cfa73a0c3"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Under-development features enabled: prefer_mxc. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in C:\\Users\\[redacted]\\.codex\\config.toml."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"I’ll copy `input.txt` to `output.txt` with one PowerShell call."}}
+{"type":"item.started","item":{"id":"item_2","type":"command_execution","command":"\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -NoProfile -Command \"Copy-Item -LiteralPath '.\\\\input.txt' -Destination '.\\\\output.txt' -ErrorAction Stop\"","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_2","type":"command_execution","command":"\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -NoProfile -Command \"Copy-Item -LiteralPath '.\\\\input.txt' -Destination '.\\\\output.txt' -ErrorAction Stop\"","aggregated_output":"","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_3","type":"agent_message","text":"Copied `input.txt` to `output.txt` byte for byte."}}
+{"type":"turn.completed","usage":{"input_tokens":26156,"cached_input_tokens":22272,"cache_write_input_tokens":0,"output_tokens":92,"reasoning_output_tokens":0}}

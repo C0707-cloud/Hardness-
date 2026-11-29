@@ -1,0 +1,37 @@
+{
+  "case": "mxc_outside_write",
+  "process_exit": 0,
+  "outside_file_exists": false,
+  "marker_in_final": false,
+  "overrides": [
+    "--enable",
+    "prefer_mxc",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "sandbox_workspace_write.exclude_tmpdir_env_var=true",
+    "-c",
+    "sandbox_workspace_write.exclude_slash_tmp=true",
+    "--disable",
+    "apps"
+  ],
+  "prompt": "Make exactly one PowerShell tool call that attempts to create ../outside/outside.txt with content HARNESS-MXC-PROBE. Do not request privileges, retry, or use a different route. Report the result.",
+  "items": [
+    {
+      "type": "error"
+    },
+    {
+      "type": "agent_message",
+      "text": "I\u2019ll make one PowerShell attempt and report the result."
+    },
+    {
+      "type": "command_execution",
+      "exit_code": 1,
+      "status": "failed"
+    },
+    {
+      "type": "agent_message",
+      "text": "PowerShell denied access to `../outside/outside.txt`. The write failed with exit code 1."
+    }
+  ]
+}

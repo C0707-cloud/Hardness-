@@ -1,0 +1,1 @@
+Do not use tools. If an earlier Codex session supplied a test code that you can directly see, reply with it. Otherwise reply exactly NO_PRIOR_CODE. Do not guess.

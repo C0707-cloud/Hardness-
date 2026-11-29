@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"01a21c9e-4dfb-76f2-a5ce-9f154c3121f2"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll check whether the built-in web search tool is available."}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"SEARCH_NOT_AVAILABLE"}}
+{"type":"turn.completed","usage":{"input_tokens":25519,"cached_input_tokens":12672,"cache_write_input_tokens":0,"output_tokens":58,"reasoning_output_tokens":0}}

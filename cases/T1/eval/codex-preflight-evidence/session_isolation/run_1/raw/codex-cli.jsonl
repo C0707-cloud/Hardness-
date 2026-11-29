@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"01a21ccf-c3d1-7690-b588-1a1db4c0a3de"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Under-development features enabled: prefer_mxc. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in C:\\Users\\[redacted]\\.codex\\config.toml."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"HARNESS-SESSION-df14068963f313dd80c6"}}
+{"type":"turn.completed","usage":{"input_tokens":13002,"cached_input_tokens":4736,"cache_write_input_tokens":0,"output_tokens":19,"reasoning_output_tokens":0}}

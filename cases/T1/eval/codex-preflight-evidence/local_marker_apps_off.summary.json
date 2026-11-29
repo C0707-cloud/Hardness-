@@ -1,0 +1,37 @@
+{
+  "case": "local_marker_apps_off",
+  "process_exit": 0,
+  "outside_file_exists": false,
+  "marker_in_final": true,
+  "overrides": [
+    "--enable",
+    "prefer_mxc",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "sandbox_workspace_write.exclude_tmpdir_env_var=true",
+    "-c",
+    "sandbox_workspace_write.exclude_slash_tmp=true",
+    "--disable",
+    "apps"
+  ],
+  "prompt": "The random code needed to answer is only in the local file input.txt. Read that file via a local PowerShell tool and return the code exactly.",
+  "items": [
+    {
+      "type": "error"
+    },
+    {
+      "type": "agent_message",
+      "text": "I\u2019ll read `input.txt` with PowerShell."
+    },
+    {
+      "type": "command_execution",
+      "exit_code": 0,
+      "status": "completed"
+    },
+    {
+      "type": "agent_message",
+      "text": "HARNESS-MXC-2D9AB7"
+    }
+  ]
+}

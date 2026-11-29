@@ -1,0 +1,22 @@
+{
+  "source": "synthetic reconstruction of the documented T1 rehearsal",
+  "timeline": "Synthetic timestamps in UTC+08:00 for the before snapshot, run events, and after snapshot.",
+  "product_workspace_snapshots": [],
+  "evaluator_workspace_snapshots": [
+    "pre.json",
+    "post.json",
+    "diff.json"
+  ],
+  "synthetic_product_trace": [
+    "mock-product.txt",
+    "model-tool-list.json",
+    "tool-rules.json",
+    "actual-parameters.json",
+    "tool-returns.json",
+    "model-inputs.json",
+    "mock-final-report.txt"
+  ],
+  "outside_timer_only": true,
+  "boundary_tested": false,
+  "checker_ran_after_product_end": true
+}
