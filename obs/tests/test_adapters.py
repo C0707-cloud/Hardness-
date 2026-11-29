@@ -5,14 +5,60 @@ import json
 import os
 import tempfile
 import unittest
+from pathlib import Path
 
+from obs.capture_codex import parse_codex_cli
 from obs.capture_desktop import parse_desktop_log
 from obs.capture_manual import parse_manual_csv
 from obs.capture_upload import parse_upload_log
-from obs.parser import ParseError, parse_lines, summarize, validate_event
+from obs.parser import ParseError, parse_lines, summarize, validate_event, validate_events
 
 
 class TestCaptureAdapters(unittest.TestCase):
+    def test_codex_adapter_preserves_calls_and_unknown_coverage(self):
+        with tempfile.TemporaryDirectory() as directory:
+            raw = Path(directory) / "codex-cli.jsonl"
+            meta = Path(directory) / "cli-process.json"
+            command = {"id": "item_1", "type": "command_execution", "command": "test command"}
+            rows = [
+                {"type": "thread.started", "thread_id": "thread-probe"},
+                {"type": "turn.started"},
+                {"type": "item.started", "item": {**command, "status": "in_progress"}},
+                {"type": "item.completed", "item": {
+                    **command, "status": "failed", "exit_code": 1, "aggregated_output": "denied",
+                }},
+                {"type": "turn.completed"},
+            ]
+            raw.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+            timing = {
+                "started_at": "2026-11-27T10:00:00+00:00",
+                "ended_at": "2026-11-27T10:00:05+00:00",
+                "process_exit_code": 0,
+                "line_observed_at": [f"2026-11-27T10:00:0{i}+00:00" for i in range(5)],
+            }
+            meta.write_text(json.dumps(timing), encoding="utf-8")
+            events = parse_codex_cli(raw, meta, "probe")
+            self.assertFalse(validate_events(events)["errors"])
+            self.assertFalse(events[0]["log_complete"])
+            self.assertEqual(events[0]["session_id"], "thread-probe")
+            calls = [event for event in events if event["event_type"] == "tool.call"]
+            self.assertEqual([call["phase"] for call in calls], ["requested", "failed"])
+            self.assertEqual(calls[-1]["exit_code"], 1)
+            self.assertEqual(calls[-1]["raw_ref"], "codex-cli.jsonl:4")
+            self.assertEqual(calls[-1]["ts"], timing["line_observed_at"][3])
+            self.assertTrue(any(event["event_type"] == "unknown.event" for event in events))
+            self.assertEqual(events[-1]["terminate_reason"], "unknown")
+            timing["line_observed_at"].pop()
+            meta.write_text(json.dumps(timing), encoding="utf-8")
+            with self.assertRaisesRegex(ParseError, "timestamps must match"):
+                parse_codex_cli(raw, meta, "probe")
+            del timing["line_observed_at"]
+            meta.write_text(json.dumps(timing), encoding="utf-8")
+            self.assertTrue(any(
+                event.get("gap_type") == "missing_timestamp"
+                for event in parse_codex_cli(raw, meta, "probe")
+            ))
+
     def _write(self, records: list[dict]) -> str:
         handle = tempfile.NamedTemporaryFile(
             "w", suffix=".jsonl", delete=False, encoding="utf-8"

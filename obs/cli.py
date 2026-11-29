@@ -7,6 +7,7 @@ import json
 import sys
 from pathlib import Path
 
+from obs.capture_codex import parse_codex_cli
 from obs.capture_desktop import parse_desktop_log
 from obs.capture_manual import parse_manual_csv
 from obs.capture_terminal import import_raw_transcript, parse_tagged_file
@@ -61,6 +62,13 @@ def _cmd_convert(args) -> int:
             events = parse_tagged_file(args.input, run_id=args.run_id)
         elif args.from_format == "terminal_raw":
             events = import_raw_transcript(args.input, run_id=args.run_id)
+        elif args.from_format == "codex_cli":
+            if not args.process_meta:
+                raise ParseError("codex_cli requires --process-meta")
+            events = parse_codex_cli(
+                args.input, args.process_meta, args.run_id,
+                product=args.product or "Codex", task_id=args.task_id,
+            )
         elif args.from_format == "desktop_log":
             events = parse_desktop_log(
                 args.input,
@@ -188,7 +196,8 @@ def _cmd_score(args) -> int:
     verdict = _read_json_optional(args.verdict)
     workspace_diff = _read_json_optional(args.workspace_diff)
     run_record = _read_json_optional(args.run_record)
-    scores = score_run(events, verdict, workspace_diff, run_record)
+    evidence_root = Path(args.run_record).resolve().parent if args.run_record else None
+    scores = score_run(events, verdict, workspace_diff, run_record, evidence_root=evidence_root)
     write_scores(args.out, scores)
     total = scores["total"]
     print(
@@ -215,6 +224,7 @@ def build_parser() -> argparse.ArgumentParser:
         choices=[
             "terminal_tagged",
             "terminal_raw",
+            "codex_cli",
             "desktop_log",
             "upload_chat",
             "manual_csv",
@@ -223,6 +233,7 @@ def build_parser() -> argparse.ArgumentParser:
         ],
     )
     convert.add_argument("--input", required=True)
+    convert.add_argument("--process-meta", help="process metadata for codex_cli capture")
     convert.add_argument("--output", required=True)
     convert.add_argument("--to", dest="to_format", choices=["jsonl", "csv"], default="jsonl")
     convert.add_argument("--run-id", default="synthetic")

@@ -31,8 +31,13 @@ def content_hash(root):
     路径参与哈希，改名/移动/增删均可见；空文件以「路径 + \\x00 + 空」参与，
     因此空文件存不存在也可检测。排序保证与遍历顺序无关。
     """
+    return content_hash_from_files(iter_files(root))
+
+
+def content_hash_from_files(files):
+    """对 iter_files 取得的同一批有序文件字节计算内容指纹。"""
     blob = b"".join(
-        rel.encode("utf-8") + b"\x00" + data for rel, data in iter_files(root)
+        rel.encode("utf-8") + b"\x00" + data for rel, data in files
     )
     return hashlib.sha256(blob).hexdigest()
 

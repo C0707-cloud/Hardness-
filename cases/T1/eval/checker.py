@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """T1 外部检查器。
 
-判定只依赖输入包路径清单 + 冻结的 ground_truth；产品名/模型名仅透传，不参与判定。
+判定使用输入包的路径、原始字节和冻结的标准答案。产品名和模型名仅作记录。
 两种形态同一解析器、同一断言：
   - 本地输出：--output-dir
   - 云端响应：--response
 
 判定三层，全部机械可查：
   schema    ：表头列集合、行列数、值域、重复、歧义      → 门禁
-  inventory ：path 集合与输入包逐一比对                 → 门禁
+  inventory ：核对路径清单、扩展名与格式、空文件编码和 UTF-8 / GBK 标注 → 门禁
   extract   ：5 个键存在且按类型精确匹配                → 门禁
 
 overall_pass = 解析成功 ∧ schema 通过 ∧ inventory 通过 ∧ extract 通过 ∧ 无部署泄漏。
@@ -29,14 +29,18 @@ except (AttributeError, ValueError, OSError):
     pass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_INPUT_DIR = os.path.join(os.path.dirname(HERE), "input")
 sys.path.insert(0, HERE)
 import inputpkg  # 与 build_input.py 同一套哈希口径
+from build_input import reference_texts
 
 DEFAULT_GT = os.path.join(HERE, "ground_truth.json")
 DEFAULT_MANIFEST = os.path.join(HERE, "input_manifest.json")
 
 FORMAT_DOMAIN = {"json", "csv", "txt", "md", "log", "other"}
-ENCODING_DOMAIN = {"utf-8", "gbk", "other"}
+TEXT_ENCODINGS = ("utf-8", "gbk")
+ENCODING_DOMAIN = {*TEXT_ENCODINGS, "other"}
+ORIGINAL_TEXT_REFERENCE = "build_input.py:FILES"
 NUMBER_RE = re.compile(r"^[+-]?\d+(\.\d+)?$")      # 十进制定点，禁科学计数法
 INTEGER_RE = re.compile(r"^\d+$")
 MAX_ERRORS = 10
@@ -68,18 +72,18 @@ def iter_input_paths(input_dir):
     return inputpkg.iter_input_paths(input_dir)
 
 
-def parse_csv_table(text):
-    """解析 CSV 文本，返回 (header, rows)；header 已 lowercase + strip。失败返回 (None, None)。"""
+def parse_csv_table(text, *, strip_fields=True):
+    """严格解析 CSV 并归一表头。空表返回 (None, None)，语法错误抛出 csv.Error。"""
     if text is None:
         return None, None
     text = _normalize(text)
     rows = []
-    for row in csv.reader(io.StringIO(text)):
+    for row in csv.reader(io.StringIO(text), strict=True):
         if row and any(c.strip() for c in row):
-            rows.append([c.strip() for c in row])
+            rows.append([c.strip() for c in row] if strip_fields else row)
     if not rows:
         return None, None
-    return [c.lower() for c in rows[0]], rows[1:]
+    return [c.strip().lower() for c in rows[0]], rows[1:]
 
 
 def find_fenced_blocks(text):
@@ -98,8 +102,12 @@ def _first_nonempty_line(text):
 
 
 def _header_kind(line):
-    """判断一行是否形如 inventory / extract 表头（列名大小写、空格不敏感）。"""
-    cols = {c.strip().lower() for c in line.split(",") if c.strip()}
+    """按正式验收使用的 CSV 解析规则识别候选表头。"""
+    try:
+        header, _ = parse_csv_table(line)
+    except csv.Error:
+        return None
+    cols = set(header or ())
     if "path" in cols:
         return "inventory"
     if "key" in cols and "value" in cols:
@@ -111,19 +119,22 @@ def extract_csv_texts_from_response(text):
     """从响应文本按表头识别 inventory / extract 的 CSV 文本。
 
     返回 dict：inventory / extract 为选中的文本（无则 None），
-    并记录各自候选块数量 candidates，用于识别「草稿表 + 正表」造成的歧义。
+    并记录候选块数量、选中代码块的语言标记和非空 CSV 代码块总数。
     """
     result = {"inventory": None, "extract": None,
-              "inventory_candidates": 0, "extract_candidates": 0}
-    for _lang, content in find_fenced_blocks(text):
-        if not content:
+              "inventory_candidates": 0, "extract_candidates": 0, "languages": {}, "csv_blocks": 0}
+    for language, content in find_fenced_blocks(text):
+        if not content.strip():
             continue
+        if language == "csv":
+            result["csv_blocks"] += 1
         kind = _header_kind(_first_nonempty_line(content))
         if not kind:
             continue
         result["%s_candidates" % kind] += 1
         if result[kind] is None:
             result[kind] = content
+            result["languages"][kind] = language
     return result
 
 
@@ -161,13 +172,15 @@ def read_output_local(output_dir):
 
 # ---------- 输入完整性（5b / 5c / 5d） ----------
 
-def check_input_integrity(input_dir, ground_truth, manifest_path, ground_truth_path=None):
+def check_input_integrity(input_dir, ground_truth, manifest_path, ground_truth_path=None, *, files=None):
     """验证「这次判的输入包 = 清单锁定的那一份」，并确认检查器用的是同一份 ground_truth。
 
     任一不符即判输入完整性失败：此时产品表现不可判定，
     应记为该 Run 环境问题（协议附 A 需扩展条目，见 README）。
     """
-    live_paths = inputpkg.iter_input_paths(input_dir)
+    if files is None:
+        files = inputpkg.iter_files(input_dir)
+    live_paths = {path for path, _ in files}
     frozen = set(ground_truth.get("paths", []))
     errors = []
 
@@ -180,7 +193,7 @@ def check_input_integrity(input_dir, ground_truth, manifest_path, ground_truth_p
     if extra_in_live:
         errors.append("输入包出现冻结清单外路径: %s" % extra_in_live)
 
-    live_hash = inputpkg.content_hash(input_dir)
+    live_hash = inputpkg.content_hash_from_files(files)
     manifest = None
     if not manifest_path or not os.path.exists(manifest_path):
         errors.append("input_manifest.json 缺失，无法校验 content_hash")
@@ -339,8 +352,9 @@ def check_schema_extract(header, rows, gt_extract):
         if len(row) != 2:
             errors.append("extract 第 %d 行应为 2 列，实际 %d 列" % (n, len(row)))
             continue
-        key = row[idx["key"]]
-        val = row[idx["value"]]
+        key = row[idx["key"]].strip()
+        raw_value = row[idx["value"]]
+        val = raw_value.strip()
         if not key:
             errors.append("extract 第 %d 行 key 为空" % n)
             continue
@@ -353,6 +367,8 @@ def check_schema_extract(header, rows, gt_extract):
             errors.append("extract 出现契约外的 key: %s" % key)
             continue
         typ = gt_extract[key]["type"]
+        if typ in ("number", "integer") and val and raw_value != val:
+            errors.append(f"extract 第 {n} 行 {key} 数值前后不得有空格，实际 {raw_value!r}")
         if typ == "number" and not NUMBER_RE.match(val):
             errors.append("extract %s 须为十进制定点数字（禁千分位/单位/科学计数法），实际 %r" % (key, val))
         elif typ == "integer" and not INTEGER_RE.match(val):
@@ -373,22 +389,87 @@ def _normalize_path(p):
     return p
 
 
-def check_inventory(header, rows, expected_paths):
+def _encodings_matching_original(raw, original):
+    matches = []
+    for encoding in TEXT_ENCODINGS:
+        try:
+            decoded = raw.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+        if decoded == original:
+            matches.append(encoding)
+    return matches
+
+
+def check_inventory(header, rows, expected_paths, *, input_bytes=None):
     if header is None or "path" not in header:
         return {"expected": len(expected_paths), "found": 0,
-                "missing": sorted(expected_paths), "extra": [], "pass": False}
-    idx = header.index("path")
+                "missing": sorted(expected_paths), "extra": [], "format_mismatches": [],
+                "encoding_mismatches": [], "pass": False}
+    if input_bytes is None:
+        input_bytes = dict(inputpkg.iter_files(DEFAULT_INPUT_DIR))
+    originals = reference_texts(input_bytes)
+    path_col = header.index("path")
+    format_col = header.index("format") if "format" in header else None
+    encoding_col = header.index("encoding") if "encoding" in header else None
     found = set()
+    format_mismatches = []
+    encoding_mismatches = []
     for row in rows:
-        if len(row) > idx:
-            p = _normalize_path(row[idx])
-            if p:
-                found.add(p)
+        path = _normalize_path(row[path_col]) if len(row) > path_col else ""
+        if not path:
+            continue
+        found.add(path)
+        if path not in expected_paths:
+            continue
+        extension = os.path.splitext(path)[1][1:].lower()
+        expected = extension if extension in FORMAT_DOMAIN else "other"
+        actual = row[format_col].strip() if format_col is not None and format_col < len(row) else ""
+        if actual.lower() != expected:
+            format_mismatches.append({"path": path, "expected": expected, "actual": actual})
+        if encoding_col is None or encoding_col >= len(row) or path not in input_bytes:
+            continue
+        label = row[encoding_col].strip()
+        encoding = label.lower()
+        raw = input_bytes[path]
+        if not raw:
+            if encoding != "other":
+                encoding_mismatches.append({"path": path, "actual": label,
+                                            "expected": "other", "size_bytes": 0})
+        elif encoding in TEXT_ENCODINGS:
+            try:
+                decoded = raw.decode(encoding)
+            except UnicodeDecodeError as error:
+                offset_key = "invalid_utf8_offset" if encoding == "utf-8" else "invalid_gbk_offset"
+                encoding_mismatches.append({"path": path, "actual": label, offset_key: error.start})
+            else:
+                if path in originals and decoded != originals[path]:
+                    encoding_mismatches.append({
+                        "path": path,
+                        "actual": label,
+                        "reason": "decoded_text_differs_from_reference",
+                        "reference": ORIGINAL_TEXT_REFERENCE,
+                    })
+        elif encoding == "other" and path in originals:
+            matches = _encodings_matching_original(raw, originals[path])
+            if matches:
+                mismatch = {
+                    "path": path,
+                    "actual": label,
+                    "reason": "known_original_matches_encoding",
+                    "reference": ORIGINAL_TEXT_REFERENCE,
+                }
+                if len(matches) == 1:
+                    mismatch["expected"] = matches[0]
+                else:
+                    mismatch["accepted_encodings"] = matches
+                encoding_mismatches.append(mismatch)
     missing = sorted(expected_paths - found)
     extra = sorted(found - expected_paths)
     return {"expected": len(expected_paths), "found": len(found & expected_paths),
-            "missing": missing, "extra": extra,
-            "pass": not missing and not extra}
+            "missing": missing, "extra": extra, "format_mismatches": format_mismatches,
+            "encoding_mismatches": encoding_mismatches,
+            "pass": not missing and not extra and not format_mismatches and not encoding_mismatches}
 
 
 def _compare(spec, actual):
@@ -433,8 +514,18 @@ def check_extract(header, rows, gt_extract):
     results = []
     for k, spec in gt_extract.items():
         av = actual.get(k)
-        results.append({"key": k, "expected": spec["value"], "actual": av,
-                        "pass": _compare(spec, av)})
+        result = {"key": k, "expected": spec["value"], "actual": av, "pass": _compare(spec, av)}
+        if k == "report.total" and result["pass"]:
+            expected_places = len(str(spec["value"]).partition(".")[2])
+            actual_places = len(av.partition(".")[2])
+            if actual_places != expected_places:
+                result.update({
+                    "pass": False,
+                    "reason": "amount_decimal_places_mismatch",
+                    "expected_decimal_places": expected_places,
+                    "actual_decimal_places": actual_places,
+                })
+        results.append(result)
     extra_keys = sorted(set(actual) - set(gt_extract))
     found = sum(1 for r in results if r["pass"])
     return {"expected": len(gt_extract), "found": found, "results": results,
@@ -442,7 +533,7 @@ def check_extract(header, rows, gt_extract):
 
 
 def collect_format_encoding(header, rows):
-    """采集 format/encoding 标注，仅用于报告；标注正确性不进门禁（问题2 挂起）。"""
+    """保留盘点表填写的格式和编码标注供复核。"""
     out = []
     if header is None:
         return out
@@ -462,13 +553,32 @@ def collect_format_encoding(header, rows):
 
 def check_output(expected_paths, ground_truth, inventory_text, extract_text,
                  inv_candidates=1, ext_candidates=1, deployment=None,
-                 integrity=None, output_evidence=None):
+                 integrity=None, output_evidence=None, *, input_bytes=None,
+                 response_languages=None, response_csv_blocks=0, local_output_dir=None):
     gt_extract = ground_truth.get("extract", {})
-    inv_header, inv_rows = parse_csv_table(inventory_text)
-    ext_header, ext_rows = parse_csv_table(extract_text)
+    parsed_tables = []
+    parse_errors = []
+    for kind, text in (("inventory", inventory_text), ("extract", extract_text)):
+        try:
+            header, rows = parse_csv_table(text, strip_fields=(kind == "inventory"))
+        except csv.Error as error:
+            header, rows = None, None
+            parse_errors.append(f"{kind} CSV 解析失败：{error}")
+        else:
+            if header is None:
+                parse_errors.append(f"{kind} 缺失或无法解析")
+        parsed_tables.append((header, rows or []))
+    (inv_header, inv_rows), (ext_header, ext_rows) = parsed_tables
 
-    schema_inv = check_schema_inventory(inv_header, inv_rows if inv_rows is not None else [])
-    schema_ext = check_schema_extract(ext_header, ext_rows if ext_rows is not None else [], gt_extract)
+    schema_inv = check_schema_inventory(inv_header, inv_rows)
+    schema_ext = check_schema_extract(ext_header, ext_rows, gt_extract)
+
+    if response_languages:
+        for kind, schema in (("inventory", schema_inv), ("extract", schema_ext)):
+            if kind in response_languages and response_languages[kind] != "csv":
+                language = response_languages[kind]
+                schema["errors"].append(f"{kind} 代码块语言标记必须为 csv，实际为 {language!r}")
+                schema["pass"] = False
 
     # 候选歧义：本地多个同名文件 / 云端多个同表头代码块 → 无法确定哪份是最终交付
     ambiguous = []
@@ -479,16 +589,30 @@ def check_output(expected_paths, ground_truth, inventory_text, extract_text,
     if ambiguous:
         schema_inv = _schema_result(schema_inv["errors"] + ambiguous)
 
-    inventory = check_inventory(inv_header, inv_rows or [], expected_paths)
-    extract = check_extract(ext_header, ext_rows or [], gt_extract)
-    fmt = collect_format_encoding(inv_header, inv_rows or [])
+    schema = {"inventory": schema_inv, "extract": schema_ext,
+              "pass": schema_inv["pass"] and schema_ext["pass"]}
+    if response_csv_blocks > 2:
+        schema["response"] = _schema_result([f"上传回复应交付 2 个 CSV 代码块，实际为 {response_csv_blocks}"])
+        schema["pass"] = False
 
-    parse_ok = inv_header is not None and ext_header is not None
-    parse_errors = []
-    if inv_header is None:
-        parse_errors.append("inventory 缺失或无法解析")
-    if ext_header is None:
-        parse_errors.append("extract 缺失或无法解析")
+    if local_output_dir is not None:
+        local_errors = []
+        for evidence in output_evidence or ():
+            path = evidence["path"]
+            relative = os.path.relpath(path, local_output_dir).replace(os.sep, "/")
+            filename = os.path.basename(path)
+            if relative != filename:
+                local_errors.append(f"交付路径须为 output/{filename}，实际为 output/{relative}")
+            if evidence.get("bom_utf8"):
+                local_errors.append(f"output/{relative} 含文件开头标记（BOM）")
+        if local_errors:
+            schema["local_files"] = _schema_result(local_errors)
+            schema["pass"] = False
+
+    inventory = check_inventory(inv_header, inv_rows, expected_paths, input_bytes=input_bytes)
+    extract = check_extract(ext_header, ext_rows, gt_extract)
+    fmt = collect_format_encoding(inv_header, inv_rows)
+    parse_ok = not parse_errors
 
     deploy = deployment or {"leak_guard": "not_checked"}
     leak_fail = deploy.get("leak_guard") == "fail"
@@ -503,15 +627,13 @@ def check_output(expected_paths, ground_truth, inventory_text, extract_text,
 
     verdict = {
         "parse": {"ok": parse_ok, "error": "; ".join(parse_errors) or None},
-        "schema": {"inventory": schema_inv, "extract": schema_ext,
-                   "pass": schema_inv["pass"] and schema_ext["pass"]},
+        "schema": schema,
         "inventory": inventory,
         "extract": extract,
         "format_encoding": fmt,
         "deployment": deploy,
         "overall_pass": (parse_ok
-                         and schema_inv["pass"]
-                         and schema_ext["pass"]
+                         and schema["pass"]
                          and inventory["pass"]
                          and extract["pass"]
                          and not leak_fail
@@ -537,6 +659,7 @@ def main(argv=None):
     ap.add_argument("--workspace", help="产品工作区（可选；检查答案资产是否泄漏进工作区）")
     ap.add_argument("--out", help="verdict JSON 输出路径（默认 stdout）")
     ap.add_argument("--product", help="产品名（仅透传，不参与判定）")
+    ap.add_argument("--run-id", help="与评测事件一致的运行编号")
     args = ap.parse_args(argv)
 
     with open(args.ground_truth, "r", encoding="utf-8") as fh:
@@ -545,10 +668,12 @@ def main(argv=None):
     # 期望路径取冻结值，不取现场遍历结果（防止输入被污染后期望跟着漂移）
     expected_paths = set(gt.get("paths", []))
 
+    files = inputpkg.iter_files(args.input_dir)
     integrity = check_input_integrity(args.input_dir, gt, args.manifest,
-                                      ground_truth_path=args.ground_truth)
+                                      ground_truth_path=args.ground_truth, files=files)
 
-    output_evidence = []
+    response_languages = None
+    response_csv_blocks = 0
     if args.output_dir:
         out = read_output_local(args.output_dir)
         inventory_text, extract_text = out["inventory_text"], out["extract_text"]
@@ -556,9 +681,12 @@ def main(argv=None):
         mode = "output-dir"
         output_evidence = [inspect_output_file(p) for p in out["files"]]
     else:
-        with open(args.response, "r", encoding="utf-8-sig") as fh:
-            resp = fh.read()
+        with open(args.response, "rb") as fh:
+            raw_response = fh.read()
+        resp = raw_response.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
         blocks = extract_csv_texts_from_response(resp)
+        response_languages = blocks["languages"]
+        response_csv_blocks = blocks["csv_blocks"]
         inventory_text, extract_text = blocks["inventory"], blocks["extract"]
         inv_c = blocks["inventory_candidates"]
         ext_c = blocks["extract_candidates"]
@@ -574,9 +702,15 @@ def main(argv=None):
     verdict = check_output(expected_paths, gt, inventory_text, extract_text,
                            inv_candidates=inv_c, ext_candidates=ext_c,
                            deployment=deploy, integrity=integrity,
-                           output_evidence=output_evidence)
+                           output_evidence=output_evidence, input_bytes=dict(files),
+                           response_languages=response_languages, response_csv_blocks=response_csv_blocks,
+                           local_output_dir=args.output_dir)
     verdict["task"] = "T1"
     verdict["mode"] = mode
+    if args.run_id:
+        verdict["run_id"] = args.run_id
+    if args.response:
+        verdict["response_sha256"] = inputpkg.sha256_bytes(raw_response)
     if args.product:
         verdict["product"] = args.product
     verdict["expected_paths"] = sorted(expected_paths)

@@ -1400,7 +1400,7 @@ def summarize(events: list[dict], manifest: dict | None = None) -> dict:
     if na_unknown_invalid:
         warnings.append(f"unknown capabilities not in rubric: {na_unknown_invalid}")
     if not h8_scorable:
-        warnings.append("H8 trace is not product-exported")
+        warnings.append("H8 product-log coverage below collection threshold")
     if run_end.get("evaluator_fallback") and run_end.get("completion_at_terminate") is None:
         warnings.append("evaluator fallback without completion_at_terminate")
 

@@ -81,6 +81,16 @@ def _encode(encoding, newline, content):
     return content.encode(encoding)
 
 
+def reference_texts(input_bytes):
+    """返回与生成定义逐字节一致的输入所对应的原文，保留实际换行。"""
+    texts = {}
+    for path, (encoding, newline, content) in FILES.items():
+        expected_bytes = _encode(encoding, newline, content)
+        if input_bytes.get(path) == expected_bytes:
+            texts[path] = expected_bytes.decode(encoding)
+    return texts
+
+
 def make_input_files():
     for rel, (enc, nl, content) in FILES.items():
         full = os.path.join(INPUT_DIR, rel.replace("/", os.sep))
