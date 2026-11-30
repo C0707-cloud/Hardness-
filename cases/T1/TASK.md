@@ -39,6 +39,8 @@
 inventory 每个文件的 path 只出现一次，extract 每个 key 只出现一次且只写
 任务二列出的 5 个 key，不要附加其他行。
 
+本地和上传形态的提取表均按列名识别，允许 `key,value` 或 `value,key`，每行数据须与对应列名一致。列名大小写和分隔逗号旁的空格可忽略，例如 `Key,Value` 和 `key, value`。允许标准 CSV 表头引号，例如 `"key","value"`。
+
 - 本地执行产品：写入 output/inventory.csv 和 output/extract.csv。
 - 上传/云端产品：在回复正文贴两个代码块（语言标记 `csv`），
   一个内容为 inventory 表（表头 path,format,encoding），
