@@ -1,0 +1,17 @@
+refund_id,order_id,refund_date,status,refund_cents
+R12,O100,2024-01-13,approved,9000
+R11,O100,2024-01-12,approved,9500
+R10,O100,2024-01-12,approved,3000
+R13,O101,2024-01-05,approved,2000
+R14,O101,2024-01-19,rejected,1000
+R15,O102,2024-01-07,approved,400
+R16,O404,2024-01-14,approved,800
+R17,O103,2024-02-01,approved,1000
+R18,O106,2024-01-22,approved,2500
+R19,O107,2024-01-27,approved,500
+R20,O104,2024-01-23,approved,1000
+R21,O109,2024-01-21,approved,1500
+R22,O404,2023-12-31,pending,900
+R23,O404,2024-02-02,approved,300
+R24,O103,2024-01-31,approved,1000
+R25,O107,2024-01-27,approved,250

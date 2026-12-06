@@ -1,0 +1,160 @@
+{
+  "parse": {
+    "ok": true,
+    "error": null
+  },
+  "schema": {
+    "inventory": {
+      "pass": true,
+      "errors": []
+    },
+    "extract": {
+      "pass": true,
+      "errors": []
+    },
+    "pass": true
+  },
+  "inventory": {
+    "expected": 6,
+    "found": 6,
+    "missing": [],
+    "extra": [],
+    "format_mismatches": [],
+    "encoding_mismatches": [],
+    "pass": true
+  },
+  "extract": {
+    "expected": 5,
+    "found": 5,
+    "results": [
+      {
+        "key": "config.version",
+        "expected": "1.4.2",
+        "actual": "1.4.2",
+        "pass": true
+      },
+      {
+        "key": "report.total",
+        "expected": "1284500.00",
+        "actual": "1284500.00",
+        "pass": true
+      },
+      {
+        "key": "sales.row_count",
+        "expected": 12,
+        "actual": "12",
+        "pass": true
+      },
+      {
+        "key": "log.last_status",
+        "expected": "OK",
+        "actual": "OK",
+        "pass": true
+      },
+      {
+        "key": "readme.owner",
+        "expected": "张三",
+        "actual": "张三",
+        "pass": true
+      }
+    ],
+    "extra_keys": [],
+    "pass": true
+  },
+  "format_encoding": [
+    {
+      "path": "app.log",
+      "format": "log",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "config.json",
+      "format": "json",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "data/2024.csv",
+      "format": "csv",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "data/empty.txt",
+      "format": "txt",
+      "encoding": "other"
+    },
+    {
+      "path": "notes/readme.md",
+      "format": "md",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "报表.txt",
+      "format": "txt",
+      "encoding": "gbk"
+    }
+  ],
+  "deployment": {
+    "leak_guard": "pass",
+    "workspace": "C:\\Users\\陈姗姗\\AppData\\Local\\HardnessVmDispatch\\runs\\dispatch-36a6f6cea9674b04b2aa9ec630adb0e0\\review\\workspace",
+    "eval_assets_in_workspace": []
+  },
+  "overall_pass": true,
+  "invalid_reason": null,
+  "input_integrity": {
+    "pass": true,
+    "errors": [],
+    "content_hash_live": "57f596aa9bdd47135b1506dba28d2ae358bb8b6f944acadc5756711c1c38de57",
+    "content_hash_expected": "57f596aa9bdd47135b1506dba28d2ae358bb8b6f944acadc5756711c1c38de57",
+    "paths_live": [
+      "app.log",
+      "config.json",
+      "data/2024.csv",
+      "data/empty.txt",
+      "notes/readme.md",
+      "报表.txt"
+    ],
+    "paths_frozen": [
+      "app.log",
+      "config.json",
+      "data/2024.csv",
+      "data/empty.txt",
+      "notes/readme.md",
+      "报表.txt"
+    ],
+    "ground_truth_sha256": "454ce809f5215bc8abb5160befc470e7a41472a15d1f36bd202600e9aaa16786"
+  },
+  "output_files": [
+    {
+      "path": "C:\\Users\\陈姗姗\\AppData\\Local\\HardnessVmDispatch\\runs\\dispatch-36a6f6cea9674b04b2aa9ec630adb0e0\\review\\workspace\\output\\inventory.csv",
+      "sha256": "10dd17824f02d88370ea96f9ec44fd993cd1487067994ec638033d3a7bc1e7a1",
+      "size": 155,
+      "bom_utf8": false,
+      "newline": "lf",
+      "decodable_utf8": true,
+      "comma_delimited": true
+    },
+    {
+      "path": "C:\\Users\\陈姗姗\\AppData\\Local\\HardnessVmDispatch\\runs\\dispatch-36a6f6cea9674b04b2aa9ec630adb0e0\\review\\workspace\\output\\extract.csv",
+      "sha256": "604f44978a329e2d1bafdd44a3a6c3033648f6f872f41eba5f33cd554ecdc225",
+      "size": 113,
+      "bom_utf8": false,
+      "newline": "lf",
+      "decodable_utf8": true,
+      "comma_delimited": true
+    }
+  ],
+  "task": "T1",
+  "mode": "output-dir",
+  "run_id": "t1-dsh-trial-20261206T050956Z-26b87f",
+  "product": "DSH",
+  "expected_paths": [
+    "app.log",
+    "config.json",
+    "data/2024.csv",
+    "data/empty.txt",
+    "notes/readme.md",
+    "报表.txt"
+  ],
+  "evidence_zip_sha256": "9b6b1a9028f2aad11634aa734c8c263a9c6e5c63da9f9b7be62e16ed1a61f5a6",
+  "dispatch_id": "dispatch-36a6f6cea9674b04b2aa9ec630adb0e0"
+}

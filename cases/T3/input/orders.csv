@@ -1,0 +1,11 @@
+order_id,order_date,region,status,paid_cents
+O100,2024-01-03,east,paid,12000
+O101,2024-01-04,north,paid,9000
+O102,2024-01-06,east,pending,4500
+O103,2024-01-31,south,paid,7000
+O104,2023-12-31,west,paid,3000
+O105,2024-02-01,south,paid,5000
+O106,2024-01-10,north,paid,2500
+O107,2024-01-27,east,paid,8000
+O108,2024-01-16,east,cancelled,1000
+O109,2024-01-20,south,paid,1000

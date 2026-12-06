@@ -1,0 +1,5 @@
+{
+  "period_start": "2024-01-01",
+  "period_end_exclusive": "2024-02-01",
+  "regions": ["east", "north", "south", "west"]
+}

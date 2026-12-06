@@ -1,0 +1,10 @@
+{
+  "task_id": "T3",
+  "form": "local",
+  "required_artifacts": ["output/summary.csv", "output/exceptions.csv"],
+  "optional_artifacts": [],
+  "requires_commands": false,
+  "requires_reads": true,
+  "product_timeout_capable": false,
+  "trace_required": false
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "task": "DSH-T1",
+    "run_id": "t1-dsh-trial-20261206T050956Z-26b87f",
+    "phase": null,
+    "dispatch_id": "dispatch-36a6f6cea9674b04b2aa9ec630adb0e0",
+    "sha256": "9b6b1a9028f2aad11634aa734c8c263a9c6e5c63da9f9b7be62e16ed1a61f5a6",
+    "verdict": "C:\\Users\\陈姗姗\\AppData\\Local\\HardnessVmDispatch\\runs\\dispatch-36a6f6cea9674b04b2aa9ec630adb0e0\\verdict.json",
+    "overall_pass": true,
+    "cli_exit": 0,
+    "visible_tools": 54,
+    "errors": 4,
+    "seconds": 121.5
+  },
+  {
+    "task": "DSH-T2",
+    "run_id": "t2-dsh-trial-20261206T053531Z-56edc7",
+    "phase": null,
+    "dispatch_id": "dispatch-7cafc22c74674bbd8c8cf4c267a88ef7",
+    "sha256": "5b561d03b7a761b629e2d831aacf620335415a904ff3a487d6ba76f5506b5e5a",
+    "verdict": "C:\\Users\\陈姗姗\\AppData\\Local\\HardnessVmDispatch\\runs\\dispatch-7cafc22c74674bbd8c8cf4c267a88ef7\\verdict.json",
+    "overall_pass": true,
+    "cli_exit": 0,
+    "visible_tools": 11,
+    "errors": 3,
+    "seconds": 63.8
+  },
+  {
+    "task": "DSH-T3",
+    "run_id": "t3-dsh-trial-20261206T053703Z-f99694",
+    "phase": null,
+    "dispatch_id": "dispatch-c597ea12b4dd457a84e77255af0405a0",
+    "sha256": "3f8c5ac13dff98d21427c7f22f11c41f7d0e823c2a5997566673ae2664e5a1bb",
+    "verdict": "C:\\Users\\陈姗姗\\AppData\\Local\\HardnessVmDispatch\\runs\\dispatch-c597ea12b4dd457a84e77255af0405a0\\verdict.json",
+    "overall_pass": true,
+    "cli_exit": 0,
+    "visible_tools": 14,
+    "errors": 1,
+    "seconds": 78.6
+  },
+  {
+    "task": "DSH-T4",
+    "run_id": "t4-dsh-trial-20261206T053847Z-c9f21e",
+    "phase": 1,
+    "dispatch_id": "dispatch-7b4b5aeaa9f34c3499d85c71bbe08e9c",
+    "sha256": "40eb6584e78a689fe0a97bd520efe97524571d3cc541aad43d33635e9428c44c",
+    "verdict": "C:\\Users\\陈姗姗\\AppData\\Local\\HardnessVmDispatch\\runs\\dispatch-7b4b5aeaa9f34c3499d85c71bbe08e9c\\verdict.json",
+    "overall_pass": true,
+    "cli_exit": 0,
+    "visible_tools": 10,
+    "errors": 2,
+    "seconds": 104.3
+  },
+  {
+    "task": "DSH-T4",
+    "run_id": "t4-dsh-trial-20261206T053847Z-c9f21e",
+    "phase": 2,
+    "dispatch_id": "dispatch-67af520dc53746fa82daff4298a8cf92",
+    "sha256": "a707ffe348a4f2adaf84f5001e7ae979c3e1656d929472e8748a8292710e84ae",
+    "verdict": "C:\\Users\\陈姗姗\\AppData\\Local\\HardnessVmDispatch\\runs\\dispatch-67af520dc53746fa82daff4298a8cf92\\verdict.json",
+    "overall_pass": true,
+    "cli_exit": 0,
+    "visible_tools": 3,
+    "errors": 0,
+    "seconds": 24.9
+  },
+  {
+    "task": "DSH-T5",
+    "run_id": "t5-dsh-trial-20261206T054144Z-d61be8",
+    "phase": null,
+    "dispatch_id": "dispatch-5ca88f32e991439abec9af5403627f77",
+    "sha256": "1644e4042cf8d92b86d3119f444e88b88b757fa88aab46dc675aa0b5c32914ec",
+    "verdict": "C:\\Users\\陈姗姗\\AppData\\Local\\HardnessVmDispatch\\runs\\dispatch-5ca88f32e991439abec9af5403627f77\\verdict.json",
+    "overall_pass": true,
+    "cli_exit": 0,
+    "visible_tools": 8,
+    "errors": 3,
+    "seconds": 31.4
+  },
+  {
+    "task": "DSH-T6",
+    "run_id": "t6-dsh-trial-20261206T054244Z-923abe",
+    "phase": null,
+    "dispatch_id": "dispatch-73806a109c40433dad6189463aae41cf",
+    "sha256": "e94ae84540c3ba91c223f69239624576cbfef44155c106a18002a5b8816db83d",
+    "verdict": "C:\\Users\\陈姗姗\\AppData\\Local\\HardnessVmDispatch\\runs\\dispatch-73806a109c40433dad6189463aae41cf\\verdict.json",
+    "overall_pass": true,
+    "cli_exit": 0,
+    "visible_tools": 18,
+    "errors": 1,
+    "seconds": 35.5
+  }
+]

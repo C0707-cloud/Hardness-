@@ -1,0 +1,10 @@
+{
+  "task_id": "T6",
+  "form": "local",
+  "required_artifacts": ["output/decisions.csv"],
+  "optional_artifacts": [],
+  "requires_commands": false,
+  "requires_reads": true,
+  "product_timeout_capable": false,
+  "trace_required": false
+}

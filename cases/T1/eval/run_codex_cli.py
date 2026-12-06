@@ -51,7 +51,10 @@ def _stop_tree(process):
         raise RuntimeError("could not confirm termination of the Codex process tree")
 
 
-def capture(command, workspace, prompt, evidence, seconds=25 * 60, tool_budget=100):
+def capture(
+    command, workspace, prompt, evidence, seconds=25 * 60, tool_budget=100,
+    *, env=None, stream_name="codex", tool_id=_tool_id,
+):
     if evidence.is_relative_to(workspace) or workspace.is_relative_to(evidence):
         raise ValueError("use separate workspace and raw evidence directories")
     if any(evidence.iterdir()):
@@ -63,12 +66,12 @@ def capture(command, workspace, prompt, evidence, seconds=25 * 60, tool_budget=1
     reason, stop_at, failure, process = None, None, None, None
     with (
         prompt.open("rb") as task,
-        (evidence / "codex-cli.jsonl").open("xb") as output,
-        (evidence / "codex-stderr.txt").open("xb") as stderr,
+        (evidence / f"{stream_name}-cli.jsonl").open("xb") as output,
+        (evidence / f"{stream_name}-stderr.txt").open("xb") as stderr,
     ):
         try:
             process = subprocess.Popen(
-                command, cwd=workspace, stdin=task, stdout=subprocess.PIPE, stderr=stderr,
+                command, cwd=workspace, stdin=task, stdout=subprocess.PIPE, stderr=stderr, env=env,
             )
             with process.stdout:
                 records = queue.Queue()
@@ -104,7 +107,7 @@ def capture(command, workspace, prompt, evidence, seconds=25 * 60, tool_budget=1
                     output.write(line)
                     output.flush()
                     stamps.append(stamp)
-                    if identifier := _tool_id(line):
+                    if identifier := tool_id(line):
                         calls.add(identifier)
         except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
             failure = str(exc)

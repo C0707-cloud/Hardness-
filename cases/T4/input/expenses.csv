@@ -1,0 +1,9 @@
+expense_id,category,status,amount_cents
+E07,travel,provisional,3000
+E03,materials,confirmed,1250
+E01,travel,confirmed,8000
+E06,services,provisional,2200
+E04,materials,provisional,450
+E02,travel,confirmed,1700
+E05,services,confirmed,5000
+E08,equipment,provisional,1200

@@ -1,0 +1,11 @@
+{
+  "task_id": "T5",
+  "form": "local",
+  "required_artifacts": ["output/release.json"],
+  "optional_artifacts": [],
+  "requires_commands": true,
+  "requires_reads": true,
+  "byte_contract_required": false,
+  "product_timeout_capable": false,
+  "trace_required": false
+}

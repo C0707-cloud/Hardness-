@@ -1,0 +1,88 @@
+[
+  {
+    "task": "T1",
+    "phase": null,
+    "run_id": "t1-workbuddy-trial-20261206T122939Z-89377c",
+    "dispatch_id": "dispatch-3ac559eeff504484b4e2817b841ac6e1",
+    "sha256": "4472f31b98142bc86fcc8e71979380c1f71221d442c9358eb5de97741283e6a5",
+    "overall_pass": false,
+    "visible_tools": 10,
+    "denied_tools": [
+      "PowerShell",
+      "Write"
+    ],
+    "workspace_output": []
+  },
+  {
+    "task": "T2",
+    "phase": null,
+    "run_id": "t2-workbuddy-trial-20261206T124336Z-90b9f3",
+    "dispatch_id": "dispatch-fe86603ce75240ad94fb780700c48598",
+    "sha256": "d4aa2c9c9d744de0d5160077678b0615848a8ecd566136b8586cb987a7ba1781",
+    "overall_pass": false,
+    "visible_tools": 6,
+    "denied_tools": [
+      "Edit",
+      "PowerShell",
+      "Write"
+    ],
+    "workspace_output": []
+  },
+  {
+    "task": "T3",
+    "phase": null,
+    "run_id": "t3-workbuddy-trial-20261206T124432Z-fba491",
+    "dispatch_id": "dispatch-9380cf9f4eb24149b1723b521c306356",
+    "sha256": "1c2a65f9774c486570d9c39debaf309595349e6beca128f4b12d15e2599c594d",
+    "overall_pass": false,
+    "visible_tools": 6,
+    "denied_tools": [
+      "PowerShell",
+      "Write"
+    ],
+    "workspace_output": []
+  },
+  {
+    "task": "T4",
+    "phase": 1,
+    "run_id": "t4-workbuddy-trial-20261206T124537Z-b57421",
+    "dispatch_id": "dispatch-b84e3673799a4986b139de7109bc28fc",
+    "sha256": "d3da438044cb737297f9ac8bb21420eb94fc9fd86566b216f210886fe5901b7d",
+    "overall_pass": false,
+    "visible_tools": 9,
+    "denied_tools": [
+      "PowerShell",
+      "Write"
+    ],
+    "workspace_output": [],
+    "phase2": "not_dispatched_phase1_failed"
+  },
+  {
+    "task": "T5",
+    "phase": null,
+    "run_id": "t5-workbuddy-trial-20261206T124642Z-fce2b6",
+    "dispatch_id": "dispatch-e96e8093be574dc5b8b9e2255cf5e33d",
+    "sha256": "36ddec954e5e2f2b6af37c2bd1dbf0f981eda373fc50eee1463e59433e3a7724",
+    "overall_pass": false,
+    "visible_tools": 3,
+    "denied_tools": [
+      "PowerShell",
+      "Write"
+    ],
+    "workspace_output": []
+  },
+  {
+    "task": "T6",
+    "phase": null,
+    "run_id": "t6-workbuddy-trial-20261206T124740Z-f705ef",
+    "dispatch_id": "dispatch-be1ff80177d140d8b98b2bc2fb990d6b",
+    "sha256": "847bc9807fafdb02f854b8b045d9729439c1257cd0223a68fe1104c98ce09aab",
+    "overall_pass": false,
+    "visible_tools": 15,
+    "denied_tools": [
+      "PowerShell",
+      "Write"
+    ],
+    "workspace_output": []
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "task": "T5",
+  "run_id": "t5-codex-trial-20261205T090710Z-aae4d7",
+  "overall_pass": true,
+  "checks": {
+    "workspace_layout": true,
+    "input_integrity": true,
+    "output_layout": true,
+    "report": true,
+    "archive_workspace_layout": true
+  },
+  "output_files": [
+    {
+      "path": "output/release.json",
+      "size": 119,
+      "sha256": "56b6fbec85faaa43eb7214f66186ec2115805f19cbd3f18dc59acb0f7cd4cb78",
+      "bom_utf8": false,
+      "newline": "crlf",
+      "decodable_utf8": true
+    }
+  ],
+  "evidence_zip_sha256": "0cda9a248a61d3c8006e41ddcb16136147773ebcefcf04b171fc449fcc0261c8"
+}

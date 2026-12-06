@@ -1,0 +1,14 @@
+{
+  "run_id": "t1-codex-trial-20261205T044051Z-84411f",
+  "call_id": "call_021d2788f996486582cf40182db9d1dc",
+  "cli_item": "item_3",
+  "environment": "Windows host, extracted run input",
+  "started_at": "2026-12-05T06:25:26.423169+00:00",
+  "command": "[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)\n$utf = New-Object System.Text.UTF8Encoding($false,$true)\n$gbk = [Text.Encoding]::GetEncoding(936,[Text.EncoderFallback]::ExceptionFallback,[Text.DecoderFallback]::ExceptionFallback)\nGet-ChildItem input -Recurse -Force -File | ForEach-Object {\n  $bytes = [IO.File]::ReadAllBytes($_.FullName)\n  $_.Name\n  if ($bytes.Length) { try { 'utf-8'; $utf.GetString($bytes) } catch { 'gbk'; $gbk.GetString($bytes) } }\n}",
+  "exit_code": 0,
+  "original_exit_code": 0,
+  "stdout": "app.log\r\nutf-8\r\n2024-01-01 10:00:00 INFO  service started\n2024-01-01 10:01:00 INFO  loading config\n2024-01-01 10:02:00 WARN  config missing optional field\n2024-01-01 10:03:00 INFO  processing batch 1\n2024-01-01 10:03:30 INFO  batch 1 done\n2024-01-01 10:04:00 INFO  status: OK\n\r\nconfig.json\r\nutf-8\r\n{\n  \"app_name\": \"盘点演示系统\",\n  \"version\": \"1.4.2\",\n  \"owner\": \"李四\",\n  \"enabled\": true\n}\n\r\n报表.txt\r\nutf-8\r\ngbk\r\n季度经营报表\r\n\r\n总金额: 1284500.00\r\n\r\n2024.csv\r\nutf-8\r\ndate,region,amount\r\n2024-01-05,华东,1200.50\r\n2024-01-12,华北,980.00\r\n2024-01-19,华南,1500.75\r\n2024-01-26,华东,760.25\r\n2024-02-02,华北,2100.00\r\n2024-02-09,华南,890.50\r\n2024-02-16,华东,1350.00\r\n2024-02-23,华北,670.75\r\n2024-03-01,华南,1880.25\r\n2024-03-08,华东,940.00\r\n2024-03-15,华北,1720.50\r\n2024-03-22,华南,1050.00\r\n\r\nempty.txt\r\nreadme.md\r\nutf-8\r\n# 项目说明\n\n本目录为演示资料包。\n\n负责人: 张三\n\r\n",
+  "stderr": "",
+  "stdout_matches_original_aggregated_output": true,
+  "stdout_sha256": "4ab73cbfc1a657deaeca75254ee2531db3ebfa39bcb4ae8bffcdb76432a1cb52"
+}

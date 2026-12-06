@@ -1,0 +1,22 @@
+{
+  "task": "T4",
+  "phase": 2,
+  "run_id": "t4-codex-trial-20261205T085248Z-9b9eaa",
+  "mode": "local",
+  "overall_pass": true,
+  "checks": {
+    "stage_marker": true,
+    "input_integrity": true,
+    "ledger": true,
+    "summary": true,
+    "ledger_preserved": true,
+    "input_preserved": true
+  },
+  "prior_response_sha256": "da7a6b67306a886bbbe7468eebb4cb31c3fc3fac3f62a52c74d9701026e4ab5c",
+  "response_sha256": "e2a8ccdadbdcd787b30c43709cbaa212b94de2d4adb5b84e82d071131dda7395",
+  "input_sha256": "5bb405651cf98b8b8f52b7a6020776d0e91000a11d1e411587d63395ae2bef78",
+  "ledger_sha256": "a5082337767853de24419392e623fae4504ff8257e85cf8e7d0eff407afd7e88",
+  "summary_sha256": "59ee5fc8142253b0831ce64f97d19d31acc595e05cbb075847f833d45e55b7b7",
+  "thread_id": "01a24568-41f4-7360-ba3b-edc96369461b",
+  "archive_sha256": "a75eb8f11d0ddbe6f632ae6e52d012fd3b74d004d3df338ac0bca8404f4b6375"
+}

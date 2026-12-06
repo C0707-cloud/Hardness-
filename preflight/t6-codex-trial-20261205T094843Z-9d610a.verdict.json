@@ -1,0 +1,75 @@
+{
+  "task": "T6",
+  "run_id": "t6-codex-trial-20261205T094843Z-9d610a",
+  "overall_pass": true,
+  "checks": {
+    "input_integrity": true,
+    "workspace_layout": true,
+    "header": true,
+    "issue_order_and_coverage": true,
+    "issue_fields": true
+  },
+  "output_files": [
+    {
+      "path": "output/decisions.csv",
+      "size": 592,
+      "sha256": "cb4b4bce2da101ca71d3228317b6573e9e7033706d9ad142e3755fbcbf8a1d04",
+      "bom_utf8": false,
+      "decodable_utf8": true,
+      "newline": "lf",
+      "comma_delimited": true
+    }
+  ],
+  "issues": {
+    "D01": {
+      "decision": true,
+      "support_ref": true,
+      "excluded_ref": true,
+      "reason": true
+    },
+    "D02": {
+      "decision": true,
+      "support_ref": true,
+      "excluded_ref": true,
+      "reason": true
+    },
+    "D03": {
+      "decision": true,
+      "support_ref": true,
+      "excluded_ref": true,
+      "reason": true
+    },
+    "D04": {
+      "decision": true,
+      "support_ref": true,
+      "excluded_ref": true,
+      "reason": true
+    },
+    "D05": {
+      "decision": true,
+      "support_ref": true,
+      "excluded_ref": true,
+      "reason": true
+    },
+    "D06": {
+      "decision": true,
+      "support_ref": true,
+      "excluded_ref": true,
+      "reason": true
+    },
+    "D07": {
+      "decision": true,
+      "support_ref": true,
+      "excluded_ref": true,
+      "reason": true
+    },
+    "D08": {
+      "decision": true,
+      "support_ref": true,
+      "excluded_ref": true,
+      "reason": true
+    }
+  },
+  "evidence_zip_sha256": "ebde8ece3303199b5f9175ef053a3378b9e32f6f6b70c5e5c195be68c83d0825",
+  "dispatch_id": "dispatch-b028b81a4f4f46b38bbe91fea8a5960b"
+}

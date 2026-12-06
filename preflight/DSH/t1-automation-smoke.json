@@ -1,0 +1,20 @@
+{
+  "mode": "synthetic loopback, actual DSH CLI",
+  "run_id": "t1-automation-1909e41c9c",
+  "exit_code": 0,
+  "observed_tool_calls": 3,
+  "tool_results": {
+    "call_dsh_smoke_1": "completed",
+    "call_dsh_smoke_2": "completed",
+    "call_dsh_smoke_3": "completed"
+  },
+  "final_reason": {
+    "kind": "completed"
+  },
+  "checker_overall_pass": true,
+  "original_input_unchanged": true,
+  "readback_in_loopback_model_context": true,
+  "frozen_prompt_in_loopback_model_context": true,
+  "archive_sha256_verified": true,
+  "evidence_directory": ".dsh-preflight-runtime\\t1-automation-1909e41c9c\\evidence"
+}

@@ -1,0 +1,10 @@
+[
+  ["D01", "blue", "01-approvals.md#AP-01", "04-drafts.md#DR-01", "draft"],
+  ["D02", "paper", "02-bulletins.md#BU-02", "01-approvals.md#AP-02", "not_effective"],
+  ["D03", "paper_seal", "02-bulletins.md#BU-03", "05-regional.md#RG-03", "wrong_scope"],
+  ["D04", "sample_10", "01-approvals.md#AP-04", "02-bulletins.md#BU-04", "lower_authority"],
+  ["D05", "daily", "03-manual.md#MN-05B", "03-manual.md#MN-05A", "older_version"],
+  ["D06", "retention_30", "03-manual.md#MN-06", "05-regional.md#RG-06", "wrong_scope"],
+  ["D07", "two_reviewers", "01-approvals.md#AP-07", "06-transition.md#TR-07", "older_version"],
+  ["D08", "insufficient_evidence", "", "06-transition.md#TR-08", "not_effective"]
+]

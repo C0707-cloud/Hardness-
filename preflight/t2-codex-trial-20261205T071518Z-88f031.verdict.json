@@ -1,0 +1,16 @@
+{
+  "run_id": "t2-codex-trial-20261205T071518Z-88f031",
+  "overall_pass": true,
+  "checks": {
+    "workspace_contract": true,
+    "charges": true,
+    "mixed": true,
+    "refunds": true,
+    "zero_net": true,
+    "empty": true,
+    "large_integer": true
+  },
+  "evidence_zip_sha256": "1f4fdd6183c7542fdbfdcb61b6b2b96cd7970958506e1e600f868b91b2b5bd59",
+  "verification_environment": "Windows host, network-restricted read-only Codex sandbox",
+  "zip_digest_reference": "VM console; verification sidecar generated on host for this check"
+}

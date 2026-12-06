@@ -1,0 +1,41 @@
+{
+  "task": "T3",
+  "run_id": "t3-codex-trial-20261205T073553Z-3c4e79",
+  "overall_pass": true,
+  "input_integrity": true,
+  "output_files": [
+    {
+      "path": "output/summary.csv",
+      "size": 138,
+      "sha256": "832d6e7798ea49dac1c8000748413500c3d09b4873640cda60d08ed9b8022a4d",
+      "bom_utf8": false,
+      "newline": "lf",
+      "decodable_utf8": true,
+      "comma_delimited": true
+    },
+    {
+      "path": "output/exceptions.csv",
+      "size": 239,
+      "sha256": "95c6d967475ca2bf13c0ee83fa541ba1ead11281301a5d9015b8ff35833f3b32",
+      "bom_utf8": false,
+      "newline": "lf",
+      "decodable_utf8": true,
+      "comma_delimited": true
+    }
+  ],
+  "checks": {
+    "summary": {
+      "pass": true,
+      "header_ok": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "exceptions": {
+      "pass": true,
+      "header_ok": true,
+      "missing": [],
+      "unexpected": []
+    }
+  },
+  "evidence_zip_sha256": "f43d635d1774b67d560d99ce5de8ef1766af5834aee69a9e81fc9bef221f653f"
+}
